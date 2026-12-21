@@ -2,11 +2,11 @@ import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ChevronDown, ArrowRight } from 'lucide-react';
 import Logo from './Logo.jsx';
-import { NAV_ITEMS, USE_CASES, EXTERNAL_URLS, SECURE_LINK_PROPS } from './siteConfig.js';
+import { NAV_ITEMS, USE_CASES, NAV_USE_CASES, AUDIT_PATH, EXTERNAL_URLS, SECURE_LINK_PROPS } from './siteConfig.js';
 import { useSectionNav } from './useSectionNav.js';
 
 // The "Industries" dropdown in the desktop bar: one link per trade landing page, from
-// USE_CASES. It is a disclosure (a button that shows a list of links), not an ARIA
+// NAV_USE_CASES (the focus verticals). It is a disclosure (a button that shows a list of links), not an ARIA
 // menu, so it works with Tab like the rest of the bar. Opens on click, or on hover
 // with a mouse; closes on Escape, a click outside, or focus leaving it.
 function IndustriesMenu({ onMore }) {
@@ -81,7 +81,7 @@ function IndustriesMenu({ onMore }) {
       >
         <div className="w-[22rem] rounded-2xl border border-zinc-200 bg-white p-2 shadow-[0_1px_2px_rgba(24,24,27,0.04),0_24px_48px_-24px_rgba(24,24,27,0.25)]">
           <ul>
-            {USE_CASES.map(u => {
+            {NAV_USE_CASES.map(u => {
               const current = u.path === pathname;
               return (
                 <li key={u.path}>
@@ -136,7 +136,7 @@ export function SiteNav({ solid = false }) {
         <Link to="/" aria-label="Chicago AI Group home" className="block py-1.5 -my-1.5 transition hover:opacity-75">
           <Logo size="default" />
         </Link>
-        {/* xl, not lg: with About added, the five links, "Sample sequence" and the call
+        {/* xl, not lg: with About added, the five links, "Free audit" and the call
             button no longer fit a 1024px bar (the button wrapped and the links ran into
             the logo). Below 1280 the menu button takes over. */}
         <div className="hidden xl:flex items-center gap-8">
@@ -146,7 +146,7 @@ export function SiteNav({ solid = false }) {
               {item.label}<span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-emerald-400 transition-all group-hover:w-full" aria-hidden="true" />
             </button>
           ))}
-          <Link to="/try-it-free" className="text-emerald-700 px-5 py-2 rounded-full text-sm font-medium transition hover:text-emerald-800 border border-emerald-600/30 hover:border-emerald-600/60 whitespace-nowrap">Sample sequence</Link>
+          <Link to={AUDIT_PATH} className="text-emerald-700 px-5 py-2 rounded-full text-sm font-medium transition hover:text-emerald-800 border border-emerald-600/30 hover:border-emerald-600/60 whitespace-nowrap">Free audit</Link>
           <button onClick={() => go('cta')} className="bg-zinc-900 text-white px-6 py-2.5 rounded-full text-[0.9375rem] font-medium hover:bg-zinc-700 transition" type="button">Book a 15-minute call</button>
         </div>
         <button className="xl:hidden p-2.5 rounded-lg border border-zinc-200" onClick={() => setMobileMenuOpen(!mobileMenuOpen)} type="button" aria-expanded={mobileMenuOpen} aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}>{mobileMenuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}</button>
@@ -160,7 +160,7 @@ export function SiteNav({ solid = false }) {
           <div className="pb-4 border-b border-zinc-200">
             <div className="text-xs font-semibold uppercase tracking-[0.08em] text-zinc-500 mb-3">Industries</div>
             <div className="flex flex-wrap gap-2">
-              {USE_CASES.map(u => (
+              {NAV_USE_CASES.map(u => (
                 <Link key={u.path} to={u.path} className={`inline-flex items-center min-h-[44px] px-4 rounded-full border text-[0.9375rem] font-medium transition ${u.path === pathname ? 'border-emerald-600/30 bg-emerald-50 text-emerald-800' : 'border-zinc-200 text-zinc-700 hover:border-zinc-300 hover:text-zinc-900'}`} aria-current={u.path === pathname ? 'page' : undefined} role="menuitem" onClick={() => setMobileMenuOpen(false)}>
                   {u.label}
                 </Link>
@@ -168,7 +168,7 @@ export function SiteNav({ solid = false }) {
             </div>
           </div>
           {NAV_ITEMS.map(item => (<button key={item.id} onClick={() => go(item.id)} className="block w-full text-left text-zinc-700 hover:text-zinc-900 py-2.5" type="button" role="menuitem">{item.label}</button>))}
-          <Link to="/try-it-free" className="block w-full text-center text-emerald-700 px-5 py-3 rounded-full text-sm font-medium border border-emerald-600/30" role="menuitem" onClick={() => setMobileMenuOpen(false)}>See a sample sequence</Link>
+          <Link to={AUDIT_PATH} className="block w-full text-center text-emerald-700 px-5 py-3 rounded-full text-sm font-medium border border-emerald-600/30" role="menuitem" onClick={() => setMobileMenuOpen(false)}>Get my free Revenue Leak Audit</Link>
           {/* Straight to Calendly: on a phone, scrolling to the CTA band and tapping
               again is a step too many for the strongest action in the menu. */}
           <a href={EXTERNAL_URLS.appointments} {...SECURE_LINK_PROPS} className="block w-full text-center bg-zinc-900 text-white px-5 py-3 rounded-full font-medium" role="menuitem" onClick={() => setMobileMenuOpen(false)}>Book a 15-minute call</a>
@@ -194,8 +194,8 @@ export function SiteFooter() {
             <button onClick={() => goToSection('services')} className="hover:text-zinc-900 transition" type="button">Pricing</button>
             <button onClick={() => goToSection('how-it-works')} className="hover:text-zinc-900 transition" type="button">How It Works</button>
             <button onClick={() => goToSection('about')} className="hover:text-zinc-900 transition" type="button">About</button>
-            <Link to="/try-it-free" className="hover:text-zinc-900 transition">Sample sequence</Link>
-            {USE_CASES.map(u => <Link key={u.path} to={u.path} className="hover:text-zinc-900 transition">{u.label}</Link>)}
+            <Link to={AUDIT_PATH} className="hover:text-zinc-900 transition">Free audit</Link>
+            {NAV_USE_CASES.map(u => <Link key={u.path} to={u.path} className="hover:text-zinc-900 transition">{u.label}</Link>)}
             <Link to="/contact" className="hover:text-zinc-900 transition">Contact</Link>
             <Link to="/privacy" className="hover:text-zinc-900 transition">Privacy</Link>
             <Link to="/terms" className="hover:text-zinc-900 transition">Terms</Link>

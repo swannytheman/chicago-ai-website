@@ -2,8 +2,8 @@
 // The homepage and /roofing use Summit Roofing; each vertical landing page can pass
 // its own. All companies and people here are made up.
 //
-// leadReplyTime is when the lead answers and the visit lands on the calendar; the
-// request is always 8:30 PM and the reply 8:34 PM.
+// leadReplyTime is when the lead answers and the visit lands on the calendar. Unless a
+// scenario sets requestTime and replyTime, the request is 8:30 PM and the reply 8:34 PM.
 export const SUMMIT_ROOFING = {
   company: 'Summit Roofing',
   requestTitle: 'New quote request',
@@ -16,6 +16,30 @@ export const SUMMIT_ROOFING = {
   leadReplyTime: '8:52 PM',
   bookedTitle: 'Meeting booked',
   booked: 'Thu 9:00 AM · Roof inspection with Mark R.',
+};
+
+// Homepage: the reactivation story. A roof replacement quote that went quiet in
+// September, brought back by one follow-up in December. Same made-up company and
+// homeowner as SUMMIT_ROOFING, so the two examples on the homepage read as one client.
+export const SUMMIT_ROOFING_REACTIVATION = {
+  company: 'Summit Roofing',
+  header: 'Old quotes · Follow-up campaign',
+  ariaLabel: 'Example: how a follow-up turns an old, unsigned quote into a booked appointment',
+  requestTime: 'Sep 12',
+  requestTitle: 'Quote sent, no answer',
+  requestSource: 'Roof replacement, $14,200',
+  leadName: 'Mark R.',
+  request: "Thanks for the estimate. We need to think it over and we'll get back to you.",
+  replyTime: 'Dec 9',
+  replyTitle: 'Follow-up sent',
+  replyBadge: '3 months later',
+  sender: 'Sarah at Summit Roofing',
+  subject: 'Your roof replacement quote',
+  reply: "Hi Mark — checking back on the roof replacement quote from September. No pressure. If it's still on your list, I can have someone stop by to answer questions and go over your options. Want me to set that up?",
+  leadReply: "Yes, we're ready to move forward. Can someone come by this week?",
+  leadReplyTime: 'Dec 9',
+  bookedTitle: 'Appointment booked',
+  booked: 'Thu 9:00 AM · Final walkthrough and contract, Mark R.',
 };
 
 // /hvac: a furnace that quits on a freezing evening (the winter version; swap back to
@@ -33,6 +57,53 @@ export const LAKESIDE_HVAC = {
   leadReplyTime: '8:41 PM',
   bookedTitle: 'Visit booked',
   booked: 'Wed 8–10 AM · Furnace diagnostic and replacement estimate, Dana K.',
+};
+
+// /hvac: the reactivation story. A furnace replacement estimate from October that the
+// homeowner sat on, brought back by one check-in once the cold set in.
+export const LAKESIDE_HVAC_REACTIVATION = {
+  company: 'Lakeside Heating & Cooling',
+  header: 'Open estimates · Follow-up campaign',
+  ariaLabel: 'Example: how a follow-up turns an old furnace replacement estimate into a booked install',
+  requestTime: 'Oct 3',
+  requestTitle: 'Estimate sent, no answer',
+  requestSource: 'Furnace replacement, $7,800',
+  leadName: 'Dana K.',
+  request: "Thanks for coming out. We're going to try to get one more winter out of the old one.",
+  replyTime: 'Dec 9',
+  replyTitle: 'Follow-up sent',
+  replyBadge: '2 months later',
+  sender: 'Chris at Lakeside Heating & Cooling',
+  subject: 'Checking in on your furnace',
+  reply: "Hi Dana — checking in now that the cold has set in. How is the old furnace holding up? If it's been struggling, your replacement estimate from October still stands, and I can get an install on the calendar before the next cold snap.",
+  leadReply: "It's been making a terrible noise. Let's do it. What do you have next week?",
+  leadReplyTime: 'Dec 9',
+  bookedTitle: 'Install booked',
+  booked: 'Tue 8:00 AM · Furnace replacement, Dana K.',
+};
+
+// /property-management: an owner lead. A landlord asked for a management proposal in
+// August, decided to self-manage, and is ready to hand it off after a hard first winter.
+// The company and people are made up; not to be confused with any real client.
+export const NORTHSIDE_PM_REACTIVATION = {
+  company: 'Northside Property Management',
+  header: 'Owner proposals · Follow-up campaign',
+  ariaLabel: 'Example: how a follow-up turns an old management proposal into a booked owner call',
+  requestTime: 'Aug 14',
+  requestTitle: 'Proposal sent, no answer',
+  requestSource: '4-flat, Logan Square',
+  leadName: 'Dan P.',
+  request: "Thanks for the proposal. We're going to try managing it ourselves for now.",
+  replyTime: 'Dec 9',
+  replyTitle: 'Follow-up sent',
+  replyBadge: '4 months later',
+  sender: 'Erin at Northside Property Management',
+  subject: 'Checking in on your 4-flat',
+  reply: "Hi Dan — checking in on the 4-flat in Logan Square. A lot of owners find the first winter of self-managing is the hard part. If it's been more work than expected, I'm happy to walk through what we'd take off your plate. Want to grab 15 minutes this week?",
+  leadReply: 'Honestly, yes. The boiler alone has been a nightmare. Thursday works.',
+  leadReplyTime: 'Dec 9',
+  bookedTitle: 'Owner call booked',
+  booked: 'Thu 2:00 PM · Management consult, Dan P. (4-flat)',
 };
 
 // /plumbing: a water heater that gives out on a weeknight. Not a burst pipe -- those

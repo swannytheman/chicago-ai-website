@@ -2,9 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { CalendarCheck, RotateCcw } from 'lucide-react';
 import { SUMMIT_ROOFING } from './demoScenarios.js';
 
-// The homepage hero's product shot: one inbound lead, from form to booked meeting,
-// played out in a few seconds so a visitor sees what the agent does before reading
-// a word about it. Same scenario as the worked example further down the page.
+// The hero's product shot: one lead, from first contact to booked meeting, played out
+// in a few seconds so a visitor sees what the agent does before reading a word about
+// it. The industry pages play a new inbound lead (an 8:30pm form). The homepage plays
+// an old, unsigned quote brought back by a follow-up. The optional scenario fields
+// below (header, requestTime, requestSource, replyTitle, replyBadge, replyTime,
+// ariaLabel) set the timeline; left out, they fall back to the 8:30pm inbound story.
 //
 // Every step is rendered from the start and only revealed, and the reply is typed
 // over an invisible copy of itself, so the card holds its final height throughout --
@@ -25,6 +28,15 @@ function prefersReducedMotion() {
 // in the client's voice after kickoff and is not a live transcript.
 export default function HeroDemo({ caption = 'Illustrative example of one lead', scenario = SUMMIT_ROOFING }) {
   const REPLY = scenario.reply;
+  const {
+    header = 'Inbound leads · Tuesday evening',
+    requestTime = '8:30 PM',
+    requestSource = 'Website form',
+    replyTitle = 'Reply sent',
+    replyBadge = '4 min',
+    replyTime = '8:34 PM',
+    ariaLabel = 'Example: how the agent handles a new lead, from form to booked meeting',
+  } = scenario;
   // With reduced motion the card starts, and stays, in its finished state.
   const [still] = useState(prefersReducedMotion);
   const [run, setRun] = useState(0);
@@ -82,12 +94,12 @@ export default function HeroDemo({ caption = 'Illustrative example of one lead',
     <figure
       ref={ref}
       className="relative rounded-3xl border border-zinc-200 bg-white shadow-[0_1px_2px_rgba(24,24,27,0.04),0_40px_80px_-40px_rgba(24,24,27,0.25)] overflow-hidden text-left"
-      aria-label="Example: how the agent handles a new lead, from form to booked meeting"
+      aria-label={ariaLabel}
     >
       <div className="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 border-b border-zinc-200 bg-zinc-50/80">
         <div className="min-w-0">
           <div className="font-semibold tracking-[-0.01em] break-words">{scenario.company}</div>
-          <div className="text-xs text-zinc-500">Inbound leads &middot; Tuesday evening</div>
+          <div className="text-xs text-zinc-500">{header}</div>
         </div>
         <span className="inline-flex items-center gap-2 rounded-full border border-emerald-600/20 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-800 flex-shrink-0">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
@@ -100,18 +112,18 @@ export default function HeroDemo({ caption = 'Illustrative example of one lead',
             marker. Keep in step with the widths in Step below. */}
         <span className="absolute left-[calc(1.25rem+5px)] sm:left-[calc(1.5rem+4.5rem+1rem+5px)] top-8 bottom-10 w-px bg-zinc-200" aria-hidden="true" />
 
-        <Step time="8:30 PM" className={shown(1)}>
+        <Step time={requestTime} className={shown(1)}>
           <div className="font-medium text-zinc-900">{scenario.requestTitle}</div>
-          <div className="text-xs text-zinc-500 mb-2.5">Website form &middot; {scenario.leadName}</div>
+          <div className="text-xs text-zinc-500 mb-2.5">{requestSource} &middot; {scenario.leadName}</div>
           <p className="rounded-xl bg-zinc-50 border border-zinc-200 px-3.5 py-2.5 text-sm text-zinc-700 leading-relaxed">
             {scenario.request}
           </p>
         </Step>
 
-        <Step time="8:34 PM" className={shown(2)} accent>
+        <Step time={replyTime} className={shown(2)} accent>
           <div className="flex items-center gap-2">
-            <span className="font-medium text-zinc-900">Reply sent</span>
-            <span className="rounded-full bg-emerald-50 border border-emerald-600/20 px-2 py-px text-xs font-semibold text-emerald-800 tabular-nums">4 min</span>
+            <span className="font-medium text-zinc-900">{replyTitle}</span>
+            <span className="rounded-full bg-emerald-50 border border-emerald-600/20 px-2 py-px text-xs font-semibold text-emerald-800 tabular-nums">{replyBadge}</span>
           </div>
           <div className="text-xs text-zinc-500 mb-2.5">From {scenario.sender}</div>
           <div className="rounded-xl border border-zinc-200 px-3.5 py-2.5">

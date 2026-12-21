@@ -10,43 +10,49 @@ export const SITE_URL = 'https://www.chicagoaigroup.com';
 export const SITE_NAME = 'Chicago AI Group';
 // ?v= is a cache-bust: scrapers hold the old artwork indefinitely otherwise.
 // Bump it whenever public/og-image.png is re-rendered from scripts/og-card.html.
-export const OG_IMAGE = `${SITE_URL}/og-image.png?v=5`;
-export const OG_IMAGE_ALT = 'Chicago AI Group — The lead came in at 8:30pm. Someone else got the job. Book a 15-minute call.';
+export const OG_IMAGE = `${SITE_URL}/og-image.png?v=6`;
+export const OG_IMAGE_ALT = 'Chicago AI Group — Turn old leads into booked jobs. We do the follow-up. Get a free Revenue Leak Audit.';
 
 export const PAGE_META = {
   home: {
     path: '/',
-    title: 'Inbound leads answered in five minutes | Chicago AI Group',
-    description: 'We reply to your inbound leads in about five minutes, in your voice, and book the ones worth your time. We build it and run it. Live in 2–4 weeks.',
+    title: 'Managed AI Employees for Chicago Service Businesses | Chicago AI Group',
+    description: 'We run an AI follow-up department for your business. It answers new leads in minutes, wakes up the old ones, and books them on your calendar. Live in 30 days.',
   },
   // The landing page sales and ads use for residential roofers.
   roofing: {
     path: '/roofing',
     title: 'Roofing leads answered in five minutes | Chicago AI Group',
-    description: 'We reply to inbound roofing quote requests in about five minutes, in your voice, and book the inspection. You take the meeting. Live in 2–4 weeks.',
+    description: 'We reply to inbound roofing quote requests in about five minutes, in your voice, and book the inspection. You take the meeting. Live in 30 days.',
   },
   // The landing page sales and ads use for residential heating and cooling companies.
   hvac: {
     path: '/hvac',
-    title: 'HVAC leads answered in five minutes | Chicago AI Group',
-    description: 'We reply to inbound heating and cooling requests in about five minutes, in your voice, and book the visit. Your team shows up. Live in 2–4 weeks.',
+    title: 'AI follow-up for HVAC companies | Chicago AI Group',
+    description: 'Turn old HVAC estimates into booked installs. We answer new service requests in minutes, chase open replacement quotes, and wake up lapsed customers. Live in 30 days.',
   },
   // The landing page sales and ads use for residential plumbing companies.
   plumbing: {
     path: '/plumbing',
     title: 'Plumbing leads answered in five minutes | Chicago AI Group',
-    description: 'We reply to inbound plumbing requests in about five minutes, in your voice, and book the visit. Your team shows up. Live in 2–4 weeks.',
+    description: 'We reply to inbound plumbing requests in about five minutes, in your voice, and book the visit. Your team shows up. Live in 30 days.',
   },
   // The landing page sales and ads use for med spas and aesthetic practices.
   medspa: {
     path: '/medspa',
     title: 'Med spa leads answered in five minutes | Chicago AI Group',
-    description: 'We reply to med spa treatment inquiries in about five minutes, in your voice, and book the consult. Your providers take it from there. Live in 2–4 weeks.',
+    description: 'We reply to med spa treatment inquiries in about five minutes, in your voice, and book the consult. Your providers take it from there. Live in 30 days.',
   },
-  sample: {
-    path: '/try-it-free',
-    title: 'Sample follow-up sequence | Chicago AI Group',
-    description: 'See a 3-email follow-up written for your business. Preview only — not a live agent trial.',
+  // The landing page sales and outreach use for independent property managers.
+  propertyManagement: {
+    path: '/property-management',
+    title: 'AI follow-up for property management companies | Chicago AI Group',
+    description: 'Turn owner leads and proposals that went quiet into signed management agreements. We follow up in your voice and book the calls. Live in 30 days.',
+  },
+  audit: {
+    path: '/free-audit',
+    title: 'Free Revenue Leak Audit | Chicago AI Group',
+    description: 'Find out what your old leads and unanswered quotes are worth. Within 2 business days: a dollar estimate, a sample follow-up in your voice, and a short video from Matt.',
   },
   contact: {
     path: '/contact',

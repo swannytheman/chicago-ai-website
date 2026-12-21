@@ -17,7 +17,7 @@ const MEDSPA = {
     lead: 'The Botox inquiry came in at 8:30pm.',
     punch: 'Someone else booked the consult.',
   },
-  subhead: <>We reply to your treatment inquiries in about five minutes, in your voice, and book the consult. Your providers take it from there. Live in <span className="whitespace-nowrap">2–4 weeks</span>.</>,
+  subhead: <>We reply to your treatment inquiries in about five minutes, in your voice, and book the consult. Your providers take it from there. Live in <span className="whitespace-nowrap">30 days</span>.</>,
   example: {
     title: 'Tuesday night inquiry. Reply four minutes later. Consult on Saturday.',
     body: 'Someone curious about Botox fills in your consult form at 8:30 on a Tuesday night, after your front desk has gone home, and probably messages two other spas too. Four minutes later they have a reply that sounds like your team, with two consult times. They pick Saturday at 11, and it is on your schedule before anyone at your practice has seen the lead.',
@@ -56,7 +56,7 @@ const MEDSPA = {
   },
   pricing: {
     bookItem: 'Book the consult',
-    payback: 'A few new regular clients can cover a year of Starter.',
+    payback: 'A few new regular clients can cover a year of the Follow-Up Employee plan.',
   },
   guarantee: {
     notCovered: 'It does not guarantee booked treatments or a volume of new leads.',
