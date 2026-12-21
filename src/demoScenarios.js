@@ -2,8 +2,8 @@
 // The homepage and /roofing use Summit Roofing; each vertical landing page can pass
 // its own. All companies and people here are made up.
 //
-// leadReplyTime is when the lead answers and the visit lands on the calendar; the
-// request is always 8:30 PM and the reply 8:34 PM.
+// leadReplyTime is when the lead answers and the visit lands on the calendar. Unless a
+// scenario sets requestTime and replyTime, the request is 8:30 PM and the reply 8:34 PM.
 export const SUMMIT_ROOFING = {
   company: 'Summit Roofing',
   requestTitle: 'New quote request',
@@ -16,6 +16,30 @@ export const SUMMIT_ROOFING = {
   leadReplyTime: '8:52 PM',
   bookedTitle: 'Meeting booked',
   booked: 'Thu 9:00 AM · Roof inspection with Mark R.',
+};
+
+// Homepage: the reactivation story. A roof replacement quote that went quiet in
+// September, brought back by one follow-up in December. Same made-up company and
+// homeowner as SUMMIT_ROOFING, so the two examples on the homepage read as one client.
+export const SUMMIT_ROOFING_REACTIVATION = {
+  company: 'Summit Roofing',
+  header: 'Old quotes · Follow-up campaign',
+  ariaLabel: 'Example: how a follow-up turns an old, unsigned quote into a booked appointment',
+  requestTime: 'Sep 12',
+  requestTitle: 'Quote sent, no answer',
+  requestSource: 'Roof replacement, $14,200',
+  leadName: 'Mark R.',
+  request: "Thanks for the estimate. We need to think it over and we'll get back to you.",
+  replyTime: 'Dec 9',
+  replyTitle: 'Follow-up sent',
+  replyBadge: '3 months later',
+  sender: 'Sarah at Summit Roofing',
+  subject: 'Your roof replacement quote',
+  reply: "Hi Mark — checking back on the roof replacement quote from September. No pressure. If it's still on your list, I can have someone stop by to answer questions and go over your options. Want me to set that up?",
+  leadReply: "Yes, we're ready to move forward. Can someone come by this week?",
+  leadReplyTime: 'Dec 9',
+  bookedTitle: 'Appointment booked',
+  booked: 'Thu 9:00 AM · Final walkthrough and contract, Mark R.',
 };
 
 // /hvac: a furnace that quits on a freezing evening (the winter version; swap back to

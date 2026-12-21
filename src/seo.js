@@ -16,8 +16,8 @@ export const OG_IMAGE_ALT = 'Chicago AI Group — The lead came in at 8:30pm. So
 export const PAGE_META = {
   home: {
     path: '/',
-    title: 'Inbound leads answered in five minutes | Chicago AI Group',
-    description: 'We reply to your inbound leads in about five minutes, in your voice, and book the ones worth your time. We build it and run it. Live in 2–4 weeks.',
+    title: 'Turn old leads into booked jobs | Chicago AI Group',
+    description: 'Unsigned quotes and customers who went quiet: we follow up with every one, in your voice, and book the ones ready to buy. See the results in 14 days.',
   },
   // The landing page sales and ads use for residential roofers.
   roofing: {

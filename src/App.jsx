@@ -16,6 +16,7 @@ import { usePageMeta } from './usePageMeta.js';
 import { PAGE_META } from './seo.js';
 import EmailPreview from './EmailPreview.jsx';
 import HeroDemo from './HeroDemo.jsx';
+import { SUMMIT_ROOFING_REACTIVATION } from './demoScenarios.js';
 import { HeadshotPortrait, HeadshotAvatar } from './Headshot.jsx';
 import ScrollToTop from './ScrollToTop.jsx';
 import { FadeInSection, Section, SectionHeader, AccentRule } from './PageLayout.jsx';
@@ -169,7 +170,7 @@ function MainSite() {
                   <span className="absolute inline-flex w-full h-full rounded-full bg-emerald-400 opacity-60 motion-safe:animate-ping" />
                   <span className="relative inline-flex w-2 h-2 rounded-full bg-emerald-500" />
                 </span>
-                <span className="hidden sm:inline font-medium text-zinc-900">For service businesses that run on inbound leads</span>
+                <span className="hidden sm:inline font-medium text-zinc-900">For service businesses with leads that went quiet</span>
                 <span className="hidden sm:inline w-px h-4 bg-zinc-300" aria-hidden="true" />
                 <span className="text-zinc-600">Chicago, IL</span>
               </div>
@@ -177,11 +178,11 @@ function MainSite() {
             {/* Sized down from the full t-display scale: on wide screens it shares the row with the
                 demo. The layout only splits at xl -- below that the demo is too tall to sit
                 beside the copy without pushing the buttons under the fold. */}
-            {/* Leads with the job that is lost, not with the technology -- the same pattern as
-                the trade landing pages. The demo beside it shows the same 8:30pm request. */}
-            <FadeInSection delay={100}><h1 id="hero-heading" className="t-display text-[clamp(2.5rem,1.3rem+4vw,4.75rem)] mb-6">The lead came in at 8:30pm. <span className="text-gradient block">Someone else got the job.</span></h1></FadeInSection>
+            {/* Leads with the outcome the owner wants (jobs on the calendar) and who does the
+                work (us), in plain words. The demo beside it shows one old quote coming back. */}
+            <FadeInSection delay={100}><h1 id="hero-heading" className="t-display text-[clamp(2.5rem,1.3rem+4vw,4.75rem)] mb-6">Turn old leads into booked jobs. <span className="text-gradient block">We do the follow-up.</span></h1></FadeInSection>
             <FadeInSection delay={200}>
-              <p className="t-lede md:text-xl text-zinc-700 max-w-xl mx-auto xl:mx-0 mb-8 md:mb-9">We reply to your inbound leads in about five minutes, in your voice, and book the ones worth your time. We build it and run it. You take the meeting. Live in <span className="whitespace-nowrap">2–4 weeks</span>.</p>
+              <p className="t-lede md:text-xl text-zinc-700 max-w-xl mx-auto xl:mx-0 mb-8 md:mb-9">Unsigned quotes. Customers who went quiet. We follow up with every one, in your voice, and book the ones ready to buy. You see the results in <span className="whitespace-nowrap">14 days</span>.</p>
             </FadeInSection>
             <FadeInSection delay={300}>
               <div className="flex flex-col sm:flex-row gap-3 justify-center xl:justify-start">
@@ -192,7 +193,7 @@ function MainSite() {
           </div>
 
           <FadeInSection delay={250} className="xl:col-span-6 w-full max-w-xl mx-auto xl:max-w-none min-w-0">
-            <HeroDemo />
+            <HeroDemo scenario={SUMMIT_ROOFING_REACTIVATION} />
           </FadeInSection>
         </div>
       </section>
