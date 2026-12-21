@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, Shield, Star, Inbox, ListChecks, CalendarCheck } from 'lucide-react';
+import { ArrowRight, Check, Shield, Star, RotateCcw, Inbox, ListChecks, CalendarCheck } from 'lucide-react';
 import { SiteNav, SiteFooter } from './SiteChrome.jsx';
-import { EXTERNAL_URLS, SECURE_LINK_PROPS, PLANS } from './siteConfig.js';
-import { FoundingBanner, FoundingTag, SetupPrice, SetupOnlyCard, SetupOnlyGuaranteeNote } from './Pricing.jsx';
+import { EXTERNAL_URLS, SECURE_LINK_PROPS, PLANS, AUDIT_PATH } from './siteConfig.js';
+import { FoundingBanner, FoundingTag, SetupPrice, SetupOnlyCard, PricingLadder, OpportunityGuarantee } from './Pricing.jsx';
 import { usePageMeta } from './usePageMeta.js';
 import HeroDemo from './HeroDemo.jsx';
 import { HeadshotAvatar } from './Headshot.jsx';
@@ -28,12 +28,11 @@ const plansFor = (bookItem) => [
     tier: 'Starter',
     ...PLANS.Starter,
     includes: [
-      'One inbound source',
-      'First response in about five minutes',
-      'Qualify',
+      'New leads answered in about five minutes',
+      'Every open quote followed up',
       bookItem,
-      'Email follow-up',
-      'We monitor it',
+      'Email follow-up, in your voice',
+      'Monthly recovered-revenue report',
     ],
   },
   {
@@ -41,27 +40,31 @@ const plansFor = (bookItem) => [
     ...PLANS.Pro,
     featured: true,
     includes: [
-      'Everything in Starter',
-      'Longer follow-up sequences',
-      'SMS, if you want it and have permission',
+      'Everything in the Follow-Up Employee',
+      'Ongoing reactivation of old leads and past customers',
+      'SMS, where you have permission',
       'Lead scoring',
-      'Sync to the CRM you already use',
+      'Sync to the CRM or job software you already use',
     ],
   },
   {
     tier: 'Enterprise',
     ...PLANS.Enterprise,
     includes: [
-      'Everything in Pro',
+      'Everything in the Department',
       'Additional sources or locations',
       'Copy tests',
       'Priority check-ins',
+      'Optional revenue-share pricing on reactivation',
     ],
   },
 ];
 
-// Catch, qualify, book: the icons are fixed, the words come from each trade.
+// The icons are fixed, the words come from each trade. Focus pages that lead with old
+// leads set `steps.reactivation` (wake up, answer, book); the rest keep catch, qualify,
+// book.
 const STEP_ICONS = [Inbox, ListChecks, CalendarCheck];
+const REACTIVATION_ICONS = [RotateCcw, Inbox, CalendarCheck];
 
 const LUIGI = {
   quote: "We were drowning in lead follow-ups—losing deals just because we couldn't respond fast enough. Now our AI handles first contact with the customer within just a few minutes, and our sales team closes 35% more deals. They paid for themselves in the first month.",
@@ -69,20 +72,21 @@ const LUIGI = {
   title: 'VP of Operations, Luigi Trucking Insurance',
 };
 
-function BookButton({ size = 'lg', children = 'Book a 15-minute call' }) {
+// The main call to action: the free Revenue Leak Audit.
+function AuditButton({ size = 'lg' }) {
   const pad = size === 'xl' ? 'px-10 py-5' : 'px-7 py-4';
   return (
-    <a href={EXTERNAL_URLS.appointments} {...SECURE_LINK_PROPS} className={`group bg-zinc-900 text-white ${pad} rounded-full font-medium text-lg hover:bg-zinc-700 transition inline-flex items-center justify-center gap-2`}>
-      {children} <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-    </a>
+    <Link to={AUDIT_PATH} className={`group bg-zinc-900 text-white ${pad} rounded-full font-medium text-lg hover:bg-zinc-700 transition inline-flex items-center justify-center gap-2`}>
+      Get my free Revenue Leak Audit <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+    </Link>
   );
 }
 
-function SampleButton() {
+function CallButton() {
   return (
-    <Link to="/try-it-free" className="group text-emerald-700 border border-emerald-600/30 bg-white/70 px-7 py-4 rounded-full font-medium text-lg transition hover:border-emerald-600/60 hover:bg-white inline-flex items-center justify-center gap-2">
-      See a sample sequence <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-    </Link>
+    <a href={EXTERNAL_URLS.appointments} {...SECURE_LINK_PROPS} className="group text-emerald-700 border border-emerald-600/30 bg-white/70 px-7 py-4 rounded-full font-medium text-lg transition hover:border-emerald-600/60 hover:bg-white inline-flex items-center justify-center gap-2">
+      Book a 15-minute call with Matt
+    </a>
   );
 }
 
@@ -108,7 +112,7 @@ export default function VerticalLanding({ content: c }) {
 
       <SiteNav />
 
-      {/* 1. Hero: the request that dies overnight. */}
+      {/* 1. Hero: the money sitting in old leads, and the request that dies overnight. */}
       <section className="relative overflow-hidden pt-24 pb-16 sm:pt-32 sm:pb-20 md:pt-44 md:pb-28" aria-labelledby={`${c.slug}-hero-heading`}>
         <div className="absolute inset-0 bg-gradient-to-b from-emerald-50 via-white to-white" aria-hidden="true" />
         {/* Centered: the brief keeps the hero to words and two buttons, and left-aligned
@@ -131,8 +135,8 @@ export default function VerticalLanding({ content: c }) {
             </FadeInSection>
             <FadeInSection delay={300}>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                <BookButton />
-                <SampleButton />
+                <AuditButton />
+                <CallButton />
               </div>
             </FadeInSection>
           </div>
@@ -166,7 +170,7 @@ export default function VerticalLanding({ content: c }) {
         />
         <ol className="grid md:grid-cols-3 gap-x-12 gap-y-14">
           {c.steps.items.map((step, idx) => {
-            const Icon = STEP_ICONS[idx];
+            const Icon = (c.steps.reactivation ? REACTIVATION_ICONS : STEP_ICONS)[idx];
             return (
             <li key={step.title}>
               <FadeInSection delay={idx * 120} className="h-full">
@@ -187,7 +191,7 @@ export default function VerticalLanding({ content: c }) {
         <FadeInSection delay={200}>
           <p className="mt-14 text-zinc-600 flex items-start gap-3">
             <Shield className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" aria-hidden="true" />
-            <span>Only people who already contacted your {business} get a message.</span>
+            <span>Only people who already contacted your {business}, or gave permission, get a message.</span>
           </p>
         </FadeInSection>
       </Section>
@@ -251,11 +255,15 @@ export default function VerticalLanding({ content: c }) {
         <SectionHeader
           eyebrow="Pricing"
           headingId={`${c.slug}-pricing-heading`}
-          title="Three plans. Same build, more surface area."
-          lede="Setup is a one-time fee that covers the build, your integrations, and training it on your voice. Monthly billing starts the day you go live. Cancel anytime."
+          title="Start free. Live in 30 days. We run it every month."
+          lede="Most owners start with the free audit. The build is a one-time fee, 50% at kickoff and 50% at go-live. Monthly billing starts when you go live. Cancel the monthly anytime."
         />
         <FadeInSection delay={100}>
-          <FoundingBanner className="mb-8 lg:mb-10" />
+          <FoundingBanner className="mb-6" />
+        </FadeInSection>
+        <PricingLadder className="mb-12 lg:mb-14" />
+        <FadeInSection delay={100}>
+          <h3 className="t-h3 mb-6 lg:mb-8 text-center">Step 3: pick your monthly plan</h3>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:items-stretch">
             {plans.map(plan => {
               const selected = plan.tier === selectedTier;
@@ -272,7 +280,7 @@ export default function VerticalLanding({ content: c }) {
                   : 'bg-white border-zinc-200 cursor-pointer hover:border-zinc-300 hover:bg-zinc-50'}`}
               >
                 <div className="flex items-center gap-2 mb-6">
-                  <h3 className="text-lg font-semibold tracking-[-0.01em]">{plan.tier}</h3>
+                  <h3 className="text-lg font-semibold tracking-[-0.01em] leading-snug">{plan.name}</h3>
                   {plan.featured && <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${selected ? 'bg-white text-zinc-900' : 'bg-emerald-50 text-emerald-700 border border-emerald-600/20'}`}>Popular</span>}
                 </div>
                 <div className="mb-1">
@@ -280,7 +288,7 @@ export default function VerticalLanding({ content: c }) {
                   <span className={`text-base ${selected ? 'text-zinc-400' : 'text-zinc-500'}`}>/mo</span>
                 </div>
                 <div className="mb-8">
-                  <div className={`text-sm font-medium tabular-nums ${selected ? 'text-zinc-300' : 'text-zinc-700'}`}>+ <SetupPrice plan={plan} founding={false} strikeClass={selected ? 'text-zinc-500' : 'text-zinc-400'} /></div>
+                  <div className={`text-sm font-medium tabular-nums ${selected ? 'text-zinc-300' : 'text-zinc-700'}`}>+ <SetupPrice plan={plan} suffix="one-time build" founding={false} strikeClass={selected ? 'text-zinc-500' : 'text-zinc-400'} /></div>
                   <FoundingTag className={`mt-1.5 ${selected ? 'text-emerald-400' : 'text-emerald-700'}`} />
                 </div>
                 <ul className={`space-y-3 mb-10 pt-6 border-t ${selected ? 'border-white/15' : 'border-zinc-200'}`}>
@@ -294,7 +302,7 @@ export default function VerticalLanding({ content: c }) {
                 <a
                   href={EXTERNAL_URLS.appointments}
                   {...SECURE_LINK_PROPS}
-                  aria-label={`Book a call about ${plan.tier}`}
+                  aria-label={`Book a call about the ${plan.name} plan`}
                   className={`mt-auto w-full px-4 sm:px-6 py-3.5 rounded-full font-medium text-[0.9375rem] sm:text-base whitespace-nowrap transition inline-flex items-center justify-center gap-2 ${selected
                     ? 'bg-white text-zinc-900 hover:bg-zinc-200'
                     : 'border border-zinc-300 text-zinc-900 hover:border-zinc-400 hover:bg-zinc-50'}`}
@@ -302,7 +310,7 @@ export default function VerticalLanding({ content: c }) {
                   {/* The card already names the plan; narrow phones drop it from the label
                       so the button stays one line. */}
                   <span className="min-[360px]:hidden">Book a call</span>
-                  <span className="hidden min-[360px]:inline">Book a call about {plan.tier}</span>
+                  <span className="hidden min-[360px]:inline">Book a call about this plan</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </a>
               </div>
@@ -320,27 +328,7 @@ export default function VerticalLanding({ content: c }) {
       {/* 6. Guarantee, scoped exactly. */}
       <Section id="guarantee" labelledBy={`${c.slug}-guarantee-heading`} rule={false}>
         <FadeInSection>
-          <div className="rounded-3xl border border-emerald-600/15 bg-gradient-to-b from-emerald-50 to-emerald-50/30 px-6 py-12 sm:p-10 md:p-16">
-            <div className="text-center max-w-3xl mx-auto">
-              <div className="w-12 h-12 mx-auto rounded-xl flex items-center justify-center mb-6 bg-white border border-emerald-600/20 shadow-sm">
-                <Shield className="w-6 h-6 text-emerald-600" aria-hidden="true" />
-              </div>
-              <h2 id={`${c.slug}-guarantee-heading`} className="t-h2 mb-6">60-day results guarantee</h2>
-              <p className="text-xl md:text-2xl text-zinc-900 font-medium tracking-[-0.015em] leading-[1.45]">For 60 days from go-live on your real lead flow, inbound leads wired into the agent get a first response typically within 5 minutes, and leads that meet the qualify rules get followed up and offered a time.</p>
-              <p className="text-lg text-emerald-800 font-medium leading-relaxed mt-6">Miss either and you get the setup fee and every monthly fee back.</p>
-            </div>
-            <div className="grid md:grid-cols-2 gap-8 md:gap-0 md:divide-x divide-emerald-600/15 mt-12 pt-10 border-t border-emerald-600/15 max-w-3xl mx-auto text-left">
-              <div className="md:pr-8">
-                <h3 className="t-eyebrow mb-3">What it does not cover</h3>
-                <p className="text-sm text-zinc-700 leading-relaxed">{c.guarantee?.notCovered ?? 'It does not guarantee closed jobs or a volume of new leads.'}</p>
-              </div>
-              <div className="md:pl-8">
-                <h3 className="t-eyebrow mb-3">What we do not do</h3>
-                <p className="text-sm text-zinc-700 leading-relaxed">{c.guarantee?.notDone ?? 'We do not run ads, rebuild your website, or close the job.'}</p>
-              </div>
-            </div>
-            <SetupOnlyGuaranteeNote className="mt-10 max-w-3xl mx-auto" />
-          </div>
+          <OpportunityGuarantee headingId={`${c.slug}-guarantee-heading`} booked={c.guaranteeBooked ?? 'an estimate, visit, or consult'} />
         </FadeInSection>
       </Section>
 
@@ -349,18 +337,15 @@ export default function VerticalLanding({ content: c }) {
         <div className="absolute inset-0 bg-gradient-to-b from-white via-emerald-50/50 to-emerald-50" aria-hidden="true" />
         <div className="relative max-w-4xl mx-auto px-6 py-24 md:py-36 text-center">
           <FadeInSection>
-            <h2 id={`${c.slug}-cta-heading`} className="t-h1 mb-6">Is this worth building for your {business}?</h2>
-            <p className="t-lede md:text-xl max-w-2xl mx-auto mb-10">One 15-minute call on how {c.close.requests} reach you now, where they go cold, and whether this is worth building. If it is, you&apos;re live in about <span className="whitespace-nowrap">2–4 weeks</span>.</p>
+            <h2 id={`${c.slug}-cta-heading`} className="t-h1 mb-6">See what your {business} is leaving on the table</h2>
+            <p className="t-lede md:text-xl max-w-2xl mx-auto mb-10">Tell us how {c.close.requests} reach you and roughly how many old leads and quotes you have. Within 2 business days you get a dollar estimate, a sample follow-up in your voice, and a short video from Matt. Free. If it is worth building, you&apos;re live in <span className="whitespace-nowrap">30 days</span>.</p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <BookButton />
-              <SampleButton />
+              <AuditButton />
+              <CallButton />
             </div>
             <p className="text-zinc-500 text-sm mt-6 flex items-center justify-center gap-2.5">
               <HeadshotAvatar size={28} className="border border-white shadow-sm" />
-              <span>Free • 15 minutes with Matt • Zero obligation</span>
-            </p>
-            <p className="text-zinc-600 leading-relaxed mt-14 pt-10 border-t border-emerald-600/15 max-w-xl mx-auto">
-              The sample sequence is three follow-up emails written for your {c.close.company}. No credit card. It&apos;s a preview of the writing, not the live system; setup still starts with a call.
+              <span>Free • Done by Matt, not a bot • Zero obligation</span>
             </p>
           </FadeInSection>
         </div>

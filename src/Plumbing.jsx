@@ -15,7 +15,7 @@ const PLUMBING = {
     lead: 'No hot water. It’s 8:30pm.',
     punch: 'Someone else booked the visit.',
   },
-  subhead: <>We reply to your inbound plumbing leads in about five minutes, in your voice, and book the ones worth a visit. Your team shows up. Live in <span className="whitespace-nowrap">2–4 weeks</span>.</>,
+  subhead: <>We reply to your inbound plumbing leads in about five minutes, in your voice, and book the ones worth a visit. Your team shows up. Live in <span className="whitespace-nowrap">30 days</span>.</>,
   example: {
     title: 'Tuesday night form. Reply four minutes later. Plumber there Wednesday.',
     body: "A homeowner's water heater starts leaking on a Tuesday night, and they fill in your form at 8:30 while your plumbers are off the clock. Four minutes later they have a reply that sounds like your office, with two arrival windows for the morning and what to do about the leak in the meantime. They pick 8 to 10, and it is on your calendar before anyone at your company has seen the lead.",
@@ -54,7 +54,7 @@ const PLUMBING = {
   },
   pricing: {
     bookItem: 'Book the visit',
-    payback: 'One sewer line replacement or repipe can cover a year of Starter.',
+    payback: 'One sewer line replacement or repipe can cover a year of the Follow-Up Employee plan.',
   },
   close: {
     requests: 'service and estimate requests',

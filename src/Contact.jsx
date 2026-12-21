@@ -7,9 +7,9 @@ import { HeadshotAvatar } from './Headshot.jsx';
 import { usePageMeta } from './usePageMeta.js';
 import { PAGE_META } from './seo.js';
 
-// Make.com webhook for contact enquiries. Its own hook, not the Try It Free one (see
-// WEBHOOK_URL in TryItFree.jsx): that scenario emails a three-email demo sequence, so
-// an enquiry sent there would get marketing emails nobody asked for.
+// Make.com webhook for contact enquiries. The free audit form (FreeAudit.jsx) posts here
+// too, tagged with its own lead_source_detail. The old sample-sequence hook is not used:
+// that scenario auto-emails a three-email demo sequence nobody here asked for.
 //
 // The form only POSTs JSON here; nothing is emailed from the browser, and the error
 // message offers the booking panel rather than an email link. A hook on a host
@@ -95,7 +95,7 @@ export default function Contact() {
             <span className="t-eyebrow mb-4">Contact</span>
             <h1 id="contact-heading" className="t-h1 mb-6">Talk to the Chicago team</h1>
             <p className="t-lede">
-              We implement and run AI sales agents that qualify your leads and book meetings, so your team only talks to serious buyers.
+              We run an AI follow-up department for your business. It answers new leads in minutes, wakes up the old ones, and books them on your calendar.
             </p>
           </div>
 
@@ -112,7 +112,7 @@ export default function Contact() {
               </div>
               <h2 className="text-2xl font-semibold tracking-[-0.025em] mb-3">Book a 15-minute call</h2>
               <p className="text-zinc-700 leading-relaxed mb-8">
-                The fastest way to get answers. We&apos;ll look at how leads reach you today and where an AI agent would actually help.
+                The fastest way to get answers. We&apos;ll look at how leads reach you today, what&apos;s sitting in your old leads and quotes, and where an AI employee would actually help.
               </p>
               <a href={EXTERNAL_URLS.appointments} {...SECURE_LINK_PROPS} className="w-full sm:w-auto bg-zinc-900 text-white px-8 py-4 rounded-full font-medium hover:bg-zinc-700 transition inline-flex items-center justify-center gap-2">
                 Pick a time <ArrowRight className="w-5 h-5" aria-hidden="true" />

@@ -59,6 +59,53 @@ export const LAKESIDE_HVAC = {
   booked: 'Wed 8–10 AM · Furnace diagnostic and replacement estimate, Dana K.',
 };
 
+// /hvac: the reactivation story. A furnace replacement estimate from October that the
+// homeowner sat on, brought back by one check-in once the cold set in.
+export const LAKESIDE_HVAC_REACTIVATION = {
+  company: 'Lakeside Heating & Cooling',
+  header: 'Open estimates · Follow-up campaign',
+  ariaLabel: 'Example: how a follow-up turns an old furnace replacement estimate into a booked install',
+  requestTime: 'Oct 3',
+  requestTitle: 'Estimate sent, no answer',
+  requestSource: 'Furnace replacement, $7,800',
+  leadName: 'Dana K.',
+  request: "Thanks for coming out. We're going to try to get one more winter out of the old one.",
+  replyTime: 'Dec 9',
+  replyTitle: 'Follow-up sent',
+  replyBadge: '2 months later',
+  sender: 'Chris at Lakeside Heating & Cooling',
+  subject: 'Checking in on your furnace',
+  reply: "Hi Dana — checking in now that the cold has set in. How is the old furnace holding up? If it's been struggling, your replacement estimate from October still stands, and I can get an install on the calendar before the next cold snap.",
+  leadReply: "It's been making a terrible noise. Let's do it. What do you have next week?",
+  leadReplyTime: 'Dec 9',
+  bookedTitle: 'Install booked',
+  booked: 'Tue 8:00 AM · Furnace replacement, Dana K.',
+};
+
+// /property-management: an owner lead. A landlord asked for a management proposal in
+// August, decided to self-manage, and is ready to hand it off after a hard first winter.
+// The company and people are made up; not to be confused with any real client.
+export const NORTHSIDE_PM_REACTIVATION = {
+  company: 'Northside Property Management',
+  header: 'Owner proposals · Follow-up campaign',
+  ariaLabel: 'Example: how a follow-up turns an old management proposal into a booked owner call',
+  requestTime: 'Aug 14',
+  requestTitle: 'Proposal sent, no answer',
+  requestSource: '4-flat, Logan Square',
+  leadName: 'Dan P.',
+  request: "Thanks for the proposal. We're going to try managing it ourselves for now.",
+  replyTime: 'Dec 9',
+  replyTitle: 'Follow-up sent',
+  replyBadge: '4 months later',
+  sender: 'Erin at Northside Property Management',
+  subject: 'Checking in on your 4-flat',
+  reply: "Hi Dan — checking in on the 4-flat in Logan Square. A lot of owners find the first winter of self-managing is the hard part. If it's been more work than expected, I'm happy to walk through what we'd take off your plate. Want to grab 15 minutes this week?",
+  leadReply: 'Honestly, yes. The boiler alone has been a nightmare. Thursday works.',
+  leadReplyTime: 'Dec 9',
+  bookedTitle: 'Owner call booked',
+  booked: 'Thu 2:00 PM · Management consult, Dan P. (4-flat)',
+};
+
 // /plumbing: a water heater that gives out on a weeknight. Not a burst pipe -- those
 // get a phone call, not a web form -- but a leaking, 12-year-old tank is a real form
 // lead, and the visit doubles as a replacement estimate.

@@ -14,7 +14,7 @@ export default function Privacy() {
     >
       <Section n={1} title="Who we are">
         <p>
-          The Chicago AI Group is a Chicago-based team that builds and runs AI sales agents for other
+          The Chicago AI Group is a Chicago-based team that builds and runs AI follow-up for other
           businesses. This policy covers <strong>chicagoaigroup.com</strong>. It does not cover work we
           do inside a client&apos;s own systems under a signed agreement, which is governed by that agreement.
         </p>
@@ -22,14 +22,15 @@ export default function Privacy() {
 
       <Section n={2} title="What we collect">
         <p>We collect what you type into this site, plus anonymous visit statistics, described below. There is no tracking pixel and no advertising network on it.</p>
-        <p><strong>If you request the free email demo</strong> (the sample sequence page), we receive:</p>
+        <p><strong>If you request the free Revenue Leak Audit</strong>, we receive:</p>
         <Bullets items={[
-          'Your first name and business email address, which are required.',
-          'Optionally: your company name, industry, biggest bottleneck, the CRM or tools you use now, your website, and anything else you choose to write in the notes box.',
+          'Your name, work email address, and company name, which are required.',
+          'How leads reach you, a rough count of your old leads and quotes, and your average job value, which are required.',
+          'Optionally, your website.',
         ]} />
         <p><strong>If you send us a message</strong> from the <Link to="/contact" className="text-emerald-700 hover:text-emerald-800 underline">Contact page</Link>, we receive your name, work email, and the company, website and message you provide.</p>
         <p><strong>With either form</strong>, we also record the time you submitted it and the page you submitted it from.</p>
-        <p><strong>With a demo request only</strong>, we also record the page you first arrived on, the site that referred you, and any campaign tags in that link — the <code className="text-zinc-600">utm_</code> values and Google or Meta click identifiers that get appended when you arrive from an ad or a newsletter. That is how we know which campaign a demo request came from. The Contact page form does not send these.</p>
+        <p><strong>With an audit request only</strong>, we also record the page you first arrived on, the site that referred you, and any campaign tags in that link — the <code className="text-zinc-600">utm_</code> values and Google or Meta click identifiers that get appended when you arrive from an ad or a newsletter. That is how we know which campaign an audit request came from. The Contact page form does not send these.</p>
         <p><strong>If you book a call</strong>, you leave this site for Calendly and give your details to them directly. We see the booking Calendly passes back to us. We do not control what Calendly collects; their privacy policy applies.</p>
         <p><strong>Visit statistics.</strong> We use Vercel Web Analytics to count visits: which pages are viewed, the site that referred you, any <code className="text-zinc-600">utm_</code> campaign tags in the link, and your country, browser, operating system and device type. It sets no cookies, does not identify you by name or email, and does not follow you to other sites. Vercel tells repeat visits apart within a single day using a short-lived identifier it resets daily. We strip every other part of the link, including ad click identifiers, before anything is sent.</p>
         <p><strong>Server logs.</strong> Our host records ordinary request logs, including IP addresses, for security and reliability. We do not use them to build a profile of you.</p>
@@ -37,7 +38,7 @@ export default function Privacy() {
 
       <Section n={3} title="Why we use it">
         <Bullets items={[
-          'To write and send the demo email sequence you asked for, personalized with what you told us.',
+          'To prepare and send the free audit you asked for: a dollar estimate, a sample follow-up in your voice, and a short video.',
           'To reply to your message and, if you want one, to arrange a call.',
           'To follow up about working together.',
           'To keep the site running, secure, and to understand which pages and campaigns actually bring people in.',
@@ -53,9 +54,9 @@ export default function Privacy() {
         </p>
         <p>
           We do use your browser&apos;s <strong>session storage</strong>, which holds a small amount of data and is erased
-          when you close the tab. It remembers that you already submitted the demo form (so a refresh does not send
-          you a second sequence), the first name and email you entered so we can show your confirmation, and the
-          campaign tags described above. This never leaves your browser except as part of a demo request you submit.
+          when you close the tab. It holds the campaign tags described above, so an audit request
+          can be credited to the ad or link that brought you here. This never leaves your browser except as part of
+          an audit request you submit.
         </p>
       </Section>
 
@@ -65,7 +66,7 @@ export default function Privacy() {
           <><strong>Vercel</strong> hosts the site, serves these pages, and provides our anonymous visit statistics.</>,
           <><strong>Make.com</strong> receives what you submit through our forms and routes it to us and to our CRM.</>,
           <><strong>Calendly</strong> handles scheduling if you book a call.</>,
-          <>An <strong>email delivery provider</strong> sends the demo sequence and our replies.</>,
+          <>An <strong>email delivery provider</strong> sends your audit and our replies.</>,
         ]} />
         <p>
           <strong>We do not sell your personal information, and we do not share it for advertising.</strong> We share it with
@@ -75,7 +76,7 @@ export default function Privacy() {
 
       <Section n={6} title="How long we keep it">
         <p>
-          We keep what you send for as long as we need it to deliver the demo you asked for and to follow up about
+          We keep what you send for as long as we need it to deliver the audit you asked for and to follow up about
           working together, and for as long as we have a business relationship. After that we delete it, or keep the
           minimum needed to honour an unsubscribe or deletion request so we do not contact you again by mistake.
           You can ask us to delete it sooner at any time.
@@ -88,9 +89,8 @@ export default function Privacy() {
 
       <Section n={8} title="Emails from us">
         <p>
-          The demo sequence is three emails over about five days, and you only get it because you asked for it on the
-          sample sequence form. Every one has a one-click unsubscribe link, and unsubscribing stops the sequence
-          immediately. We may also reply to you directly about your enquiry. We do not send SMS from this site, and we
+          If you request an audit, we email it to you, and we may follow up once or twice about it. Reply to say you
+          are not interested and we stop. We may also reply to you directly about your enquiry. We do not send SMS from this site, and we
           do not add you to a general marketing list you did not ask for.
         </p>
       </Section>

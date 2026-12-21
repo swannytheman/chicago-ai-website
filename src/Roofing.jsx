@@ -13,7 +13,7 @@ const ROOFING = {
     lead: 'The quote request came in at 8:30pm.',
     punch: 'Someone else booked the inspection.',
   },
-  subhead: <>We reply to your inbound roofing leads in about five minutes, in your voice, and book the ones worth a visit. You take the meeting. Live in <span className="whitespace-nowrap">2–4 weeks</span>.</>,
+  subhead: <>We reply to your inbound roofing leads in about five minutes, in your voice, and book the ones worth a visit. You take the meeting. Live in <span className="whitespace-nowrap">30 days</span>.</>,
   example: {
     title: 'Tuesday night form. Reply four minutes later. Inspection on Thursday.',
     body: 'A homeowner fills in your quote form at 8:30 on a Tuesday night, while your crew is packing up. Four minutes later they have a reply that sounds like your office, with two inspection times. They pick Thursday morning, and it is on your calendar before anyone at your company has seen the lead.',
@@ -52,7 +52,7 @@ const ROOFING = {
   },
   pricing: {
     bookItem: 'Book the inspection',
-    payback: 'One closed replacement can cover a year of Starter.',
+    payback: 'One closed replacement can cover a year of the Follow-Up Employee plan.',
     paybackNote: 'Roof replacements commonly run $8,000 to $15,000.',
   },
   close: {
