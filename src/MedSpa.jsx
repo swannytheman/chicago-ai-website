@@ -55,8 +55,7 @@ const MEDSPA = {
     ],
   },
   pricing: {
-    bookItem: 'Book the consult',
-    payback: 'A few new regular clients can cover a year of the Follow-Up Employee plan.',
+    payback: 'A few new regular clients can cover a month of Follow-Up.',
   },
   guarantee: {
     notCovered: 'It does not guarantee booked treatments or a volume of new leads.',

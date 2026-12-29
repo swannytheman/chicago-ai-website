@@ -66,10 +66,12 @@ export default function Terms() {
         </p>
         <p>
           Any commitment about outcomes applies only to paid work and only as written into the agreement we sign with
-          you. The 10-Opportunity Guarantee described on our homepage works that way too: the terms are as published
-          there, and they are confirmed in your client agreement. It covers the managed plans (AI Follow-Up Employee, Follow-Up + Reactivation
-          Department and Multi-Location Fleet). Setup Only is not covered by it. It has a 14-day workmanship guarantee instead: if
-          something we built does not work as scoped within 14 days of handoff, we fix it at no charge.
+          you. The guarantee described with our pricing works that way too, and it covers the Follow-Up and Multiple
+          Locations plans: if the 30-day build does not recover or book at least 10 opportunities from your existing
+          leads, we keep working at no charge until it does. We&apos;ll keep working for up to 60 extra days. An
+          opportunity means a past lead or customer replies wanting to move forward, or books an appointment. Your
+          monthly fee starts once we reach 10. Your team still closes the jobs. These terms are confirmed in your client
+          agreement.
         </p>
       </Section>
 

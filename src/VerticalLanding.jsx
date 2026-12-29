@@ -1,9 +1,8 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Shield, Star, RotateCcw, Inbox, ListChecks, CalendarCheck } from 'lucide-react';
 import { SiteNav, SiteFooter } from './SiteChrome.jsx';
-import { EXTERNAL_URLS, SECURE_LINK_PROPS, PLANS, AUDIT_PATH } from './siteConfig.js';
-import { FoundingBanner, FoundingTag, SetupPrice, SetupOnlyCard, PricingLadder, OpportunityGuarantee } from './Pricing.jsx';
+import { EXTERNAL_URLS, SECURE_LINK_PROPS, AUDIT_PATH } from './siteConfig.js';
+import { PricingCards, PricingNotes } from './Pricing.jsx';
 import { usePageMeta } from './usePageMeta.js';
 import HeroDemo from './HeroDemo.jsx';
 import { HeadshotAvatar } from './Headshot.jsx';
@@ -12,7 +11,8 @@ import { FadeInSection, Section, SectionHeader, AccentRule } from './PageLayout.
 // One template for the industry landing pages (/roofing, /hvac, /plumbing, /medspa). Each
 // is the one URL sales and ads use for that industry, and has to be the whole pitch for someone who
 // never sees the homepage, so it carries its own example, pricing, guarantee and close.
-// Structure, prices and the guarantee are shared; every trade-specific line comes from
+// Structure, prices and the guarantee are shared (PricingCards and PricingNotes in
+// Pricing.jsx); every trade-specific line comes from
 // the `content` object the page passes in (see Roofing.jsx and MedSpa.jsx). It
 // reuses the homepage's layout primitives and type scale rather than introducing anything new.
 //
@@ -20,45 +20,6 @@ import { FadeInSection, Section, SectionHeader, AccentRule } from './PageLayout.
 // are deliberate: useSectionNav scrolls to a matching section on the current page,
 // so "Book a 15-minute call" and "Pricing" in the top bar stay on the landing page
 // instead of sending a visitor to the homepage.
-
-// Prices come from PLANS in siteConfig.js, shared with the homepage plan picker.
-// The only per-trade line is what Starter books (an inspection, a visit).
-const plansFor = (bookItem) => [
-  {
-    tier: 'Starter',
-    ...PLANS.Starter,
-    includes: [
-      'New leads answered in about five minutes',
-      'Every open quote followed up',
-      bookItem,
-      'Email follow-up, in your voice',
-      'Monthly recovered-revenue report',
-    ],
-  },
-  {
-    tier: 'Pro',
-    ...PLANS.Pro,
-    featured: true,
-    includes: [
-      'Everything in the Follow-Up Employee',
-      'Ongoing reactivation of old leads and past customers',
-      'SMS, where you have permission',
-      'Lead scoring',
-      'Sync to the CRM or job software you already use',
-    ],
-  },
-  {
-    tier: 'Enterprise',
-    ...PLANS.Enterprise,
-    includes: [
-      'Everything in the Department',
-      'Additional sources or locations',
-      'Copy tests',
-      'Priority check-ins',
-      'Optional revenue-share pricing on reactivation',
-    ],
-  },
-];
 
 // The icons are fixed, the words come from each trade. Focus pages that lead with old
 // leads set `steps.reactivation` (wake up, answer, book); the rest keep catch, qualify,
@@ -95,12 +56,6 @@ export default function VerticalLanding({ content: c }) {
   // What the visitor calls their own business, in the shared lines: "company" for the
   // trades, "practice" for med spas.
   const business = c.business ?? 'company';
-  const plans = plansFor(c.pricing.bookItem);
-  // The dark card follows the plan the visitor picks, as on the homepage plan picker.
-  // Pro (the featured plan) starts selected. Selection is visual emphasis only: each
-  // card's button books the same call, so there is no form value behind it.
-  const [selectedTier, setSelectedTier] = useState(() => plans.find(p => p.featured)?.tier ?? plans[0].tier);
-
   return (
     <div className="min-h-screen bg-white text-zinc-900 overflow-x-hidden">
       <style>{`
@@ -250,89 +205,25 @@ export default function VerticalLanding({ content: c }) {
         </FadeInSection>
       </Section>
 
-      {/* 5. Pricing. Pro is the visual default. */}
-      <Section id="services" labelledBy={`${c.slug}-pricing-heading`} bottom="pb-10 md:pb-14">
+      {/* 5. Pricing, with the guarantee under the cards. */}
+      <Section id="services" labelledBy={`${c.slug}-pricing-heading`}>
         <SectionHeader
           eyebrow="Pricing"
           headingId={`${c.slug}-pricing-heading`}
-          title="Start free. Live in 30 days. We run it every month."
-          lede="Most owners start with the free audit. The build is a one-time fee, 50% at kickoff and 50% at go-live. Monthly billing starts when you go live. Cancel the monthly anytime."
+          title="What you get, and what it costs"
+          lede="Start with a free audit. If it's worth fixing, pick the plan that fits. Setup takes 30 days, and we run it every month after."
         />
-        <FadeInSection delay={100}>
-          <FoundingBanner className="mb-6" />
-        </FadeInSection>
-        <PricingLadder className="mb-12 lg:mb-14" />
-        <FadeInSection delay={100}>
-          <h3 className="t-h3 mb-6 lg:mb-8 text-center">Step 3: pick your monthly plan</h3>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:items-stretch">
-            {plans.map(plan => {
-              const selected = plan.tier === selectedTier;
-              return (
-              <div
-                key={plan.tier}
-                // Click anywhere on a card to pick it; tabbing to its button picks it too,
-                // so keyboard users see the same emphasis.
-                onClick={() => setSelectedTier(plan.tier)}
-                onFocusCapture={() => setSelectedTier(plan.tier)}
-                data-selected={selected || undefined}
-                className={`rounded-3xl p-7 md:p-8 flex flex-col border transition-all duration-300 ${selected
-                  ? 'bg-zinc-900 border-zinc-900 text-white shadow-[0_32px_64px_-32px_rgba(24,24,27,0.45)] lg:-my-3 lg:py-11'
-                  : 'bg-white border-zinc-200 cursor-pointer hover:border-zinc-300 hover:bg-zinc-50'}`}
-              >
-                <div className="flex items-center gap-2 mb-6">
-                  <h3 className="text-lg font-semibold tracking-[-0.01em] leading-snug">{plan.name}</h3>
-                  {plan.featured && <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${selected ? 'bg-white text-zinc-900' : 'bg-emerald-50 text-emerald-700 border border-emerald-600/20'}`}>Popular</span>}
-                </div>
-                <div className="mb-1">
-                  <span className="text-5xl font-semibold tracking-[-0.04em] tabular-nums">{plan.monthly}</span>
-                  <span className={`text-base ${selected ? 'text-zinc-400' : 'text-zinc-500'}`}>/mo</span>
-                </div>
-                <div className="mb-8">
-                  <div className={`text-sm font-medium tabular-nums ${selected ? 'text-zinc-300' : 'text-zinc-700'}`}>+ <SetupPrice plan={plan} suffix="one-time build" founding={false} strikeClass={selected ? 'text-zinc-500' : 'text-zinc-400'} /></div>
-                  <FoundingTag className={`mt-1.5 ${selected ? 'text-emerald-400' : 'text-emerald-700'}`} />
-                </div>
-                <ul className={`space-y-3 mb-10 pt-6 border-t ${selected ? 'border-white/15' : 'border-zinc-200'}`}>
-                  {plan.includes.map(item => (
-                    <li key={item} className="flex gap-3 text-sm leading-relaxed">
-                      <Check className={`w-4 h-4 flex-shrink-0 mt-0.5 ${selected ? 'text-emerald-400' : 'text-emerald-600'}`} strokeWidth={2.5} aria-hidden="true" />
-                      <span className={selected ? 'text-zinc-200' : 'text-zinc-700'}>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-                <a
-                  href={EXTERNAL_URLS.appointments}
-                  {...SECURE_LINK_PROPS}
-                  aria-label={`Book a call about the ${plan.name} plan`}
-                  className={`mt-auto w-full px-4 sm:px-6 py-3.5 rounded-full font-medium text-[0.9375rem] sm:text-base whitespace-nowrap transition inline-flex items-center justify-center gap-2 ${selected
-                    ? 'bg-white text-zinc-900 hover:bg-zinc-200'
-                    : 'border border-zinc-300 text-zinc-900 hover:border-zinc-400 hover:bg-zinc-50'}`}
-                >
-                  {/* The card already names the plan; narrow phones drop it from the label
-                      so the button stays one line. */}
-                  <span className="min-[360px]:hidden">Book a call</span>
-                  <span className="hidden min-[360px]:inline">Book a call about this plan</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </a>
-              </div>
-              );
-            })}
-          </div>
-          <p className="mt-12 text-center text-2xl md:text-[1.75rem] font-medium tracking-[-0.02em] text-zinc-900 text-balance">{c.pricing.payback}</p>
-          {c.pricing.paybackNote && <p className="mt-3 text-center text-sm text-zinc-500">{c.pricing.paybackNote}</p>}
-        </FadeInSection>
-        <FadeInSection delay={100}>
-          <SetupOnlyCard className="mt-12" />
-        </FadeInSection>
+        <PricingCards />
+        {c.pricing?.payback && (
+          <FadeInSection>
+            <p className="mt-12 text-center text-2xl md:text-[1.75rem] font-medium tracking-[-0.02em] text-zinc-900 text-balance">{c.pricing.payback}</p>
+            {c.pricing.paybackNote && <p className="mt-3 text-center text-sm text-zinc-500">{c.pricing.paybackNote}</p>}
+          </FadeInSection>
+        )}
+        <PricingNotes className="mt-12" />
       </Section>
 
-      {/* 6. Guarantee, scoped exactly. */}
-      <Section id="guarantee" labelledBy={`${c.slug}-guarantee-heading`} rule={false}>
-        <FadeInSection>
-          <OpportunityGuarantee headingId={`${c.slug}-guarantee-heading`} booked={c.guaranteeBooked ?? 'an estimate, visit, or consult'} />
-        </FadeInSection>
-      </Section>
-
-      {/* 7. Close. */}
+      {/* 6. Close. */}
       <section id="cta" className="relative overflow-hidden border-t border-zinc-200 scroll-mt-16" aria-labelledby={`${c.slug}-cta-heading`}>
         <div className="absolute inset-0 bg-gradient-to-b from-white via-emerald-50/50 to-emerald-50" aria-hidden="true" />
         <div className="relative max-w-4xl mx-auto px-6 py-24 md:py-36 text-center">

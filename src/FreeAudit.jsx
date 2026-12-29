@@ -1,13 +1,14 @@
 import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, DollarSign, Mail, Video, Shield } from 'lucide-react';
+import { ArrowRight, Check, DollarSign, Mail, Video } from 'lucide-react';
 import { SiteNav, SiteFooter } from './SiteChrome.jsx';
-import { EXTERNAL_URLS, SECURE_LINK_PROPS, SPRINT, GUARANTEE_OPPORTUNITIES } from './siteConfig.js';
+import { EXTERNAL_URLS, SECURE_LINK_PROPS } from './siteConfig.js';
 import { HeadshotAvatar } from './Headshot.jsx';
 import { usePageMeta } from './usePageMeta.js';
 import { PAGE_META } from './seo.js';
 import { getAttribution } from './attribution.js';
-import { FadeInSection, Section, SectionHeader } from './PageLayout.jsx';
+import { Section, SectionHeader } from './PageLayout.jsx';
+import { PricingCards, PricingNotes } from './Pricing.jsx';
 
 // /free-audit: the free Revenue Leak Audit, the main call to action across the site.
 // One step, six questions, delivered by Matt within 2 business days: a dollar estimate
@@ -200,7 +201,7 @@ export default function FreeAudit() {
             </div>
           </div>
 
-          <div className="lg:col-span-7">
+          <div id="audit-form" className="lg:col-span-7 scroll-mt-24">
             <div className="rounded-3xl border border-zinc-200 bg-white p-6 sm:p-8 md:p-10 shadow-[0_1px_2px_rgba(24,24,27,0.04),0_32px_64px_-32px_rgba(24,24,27,0.18)]">
               {status === 'sent' ? (
                 <div role="status">
@@ -315,33 +316,11 @@ export default function FreeAudit() {
         <SectionHeader
           eyebrow="After the audit"
           headingId="after-audit-heading"
-          title="If it's worth fixing, here's how it goes"
-          lede="No pressure either way. If the numbers say it's worth it, there are two ways to start."
+          title="What it costs if you go ahead"
+          lede="No pressure either way. If the numbers say it's worth fixing, here is exactly what you'd pay."
         />
-        <div className="grid md:grid-cols-2 gap-5">
-          <FadeInSection>
-            <div className="h-full rounded-3xl border border-zinc-200 p-7 md:p-8">
-              <div className="t-eyebrow mb-4">Want proof first</div>
-              <h3 className="t-h3 mb-2">{SPRINT.days}-day Revenue Leak Sprint</h3>
-              <div className="text-2xl font-semibold tracking-[-0.03em] mb-4">{SPRINT.price}</div>
-              <p className="text-zinc-600 leading-relaxed">We run a real follow-up campaign on your old leads and quotes, book what comes back, and show you the dollar figure at the end. The fee is credited in full to your build if you go ahead.</p>
-            </div>
-          </FadeInSection>
-          <FadeInSection delay={100}>
-            <div className="h-full rounded-3xl border border-zinc-900 bg-zinc-900 text-white p-7 md:p-8">
-              <div className="t-eyebrow mb-4 !text-emerald-400">Ready to go</div>
-              <h3 className="t-h3 mb-2">30-Day Bottleneck Build</h3>
-              <div className="text-2xl font-semibold tracking-[-0.03em] mb-4">50% to start, 50% at go-live</div>
-              <p className="text-zinc-300 leading-relaxed">We build your AI follow-up employee, run the first reactivation campaign, and keep running it every month. If the build doesn&apos;t recover or book at least {GUARANTEE_OPPORTUNITIES} opportunities, we keep working at no charge until it does.</p>
-            </div>
-          </FadeInSection>
-        </div>
-        <FadeInSection delay={150}>
-          <p className="mt-10 text-sm text-zinc-500 flex items-start gap-2 justify-center text-center">
-            <Shield className="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5" aria-hidden="true" />
-            <span>See full pricing and the guarantee on the <Link to="/#services" className="underline hover:text-zinc-700">homepage</Link>.</span>
-          </p>
-        </FadeInSection>
+        <PricingCards auditHref="#audit-form" />
+        <PricingNotes className="mt-6" />
       </Section>
 
       <SiteFooter />
