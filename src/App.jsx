@@ -449,7 +449,7 @@ function MainSite() {
                       <Plus className="w-4 h-4" />
                     </span>
                   </button>
-                  <div className={`overflow-hidden transition-all duration-300 ${activeFaq === idx ? 'max-h-[32rem] pb-7' : 'max-h-0'}`} aria-hidden={activeFaq !== idx}><p className="pr-12 text-zinc-600 leading-relaxed">{faq.a}</p></div>
+                  <div className={`overflow-hidden transition-all duration-300 ${activeFaq === idx ? 'max-h-[40rem] pb-7' : 'max-h-0'}`} aria-hidden={activeFaq !== idx}><p className="pr-12 text-zinc-600 leading-relaxed">{faq.a}</p></div>
                 </div>
               </FadeInSection>
             ))}
