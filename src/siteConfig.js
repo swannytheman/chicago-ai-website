@@ -42,36 +42,45 @@ export const NAV_USE_CASES = USE_CASES.filter(u => u.nav);
 // (the old sample-sequence page) redirects here.
 export const AUDIT_PATH = '/free-audit';
 
-// The paid entry option: a 2-week Revenue Leak Sprint that runs a real reactivation
-// campaign, its fee credited toward the 30-day build if the client signs.
-export const SPRINT = { price: '$1,950', days: 14 };
-
-// The outcome guarantee: if the 30-day build does not recover or book at least this
-// many opportunities from the client's existing leads, we keep working at no charge
-// (monthly billing does not start) until it does.
-export const GUARANTEE_OPPORTUNITIES = 10;
-
 export function sectionId(id) {
   return id.toLowerCase().replace(/[^a-z0-9-]/g, '');
 }
 
-// Founding client pricing: 25% off the one-time setup fee on the managed plans for our
-// first 3 clients. Flip to false once 3 founding clients have signed; every page then
-// drops the banner and the struck-through prices and shows the regular setup fee.
-export const FOUNDING_ACTIVE = true;
+// The outcome guarantee: if the 30-day build does not recover or book at least this
+// many opportunities from the client's existing leads, we keep working at no charge
+// (for up to GUARANTEE_EXTRA_DAYS more, and the monthly fee does not start) until it does.
+export const GUARANTEE_OPPORTUNITIES = 10;
+export const GUARANTEE_EXTRA_DAYS = 60;
 
-// The public plan prices. The keys (Starter, Pro, Enterprise) are internal; visitors
-// see `name`. The setup fee is the 30-Day Bottleneck Build, billed 50% at kickoff and
-// 50% at go-live. The homepage plan picker and every industry page's pricing
-// cards read from here, so no two pages can quote different numbers. foundingSetup is
-// exactly 75% of setup; monthly prices never change with the founding offer.
+// The public prices. The homepage, every industry page and /free-audit read from here,
+// so no two pages can quote different numbers. `firstThree` is setup plus the first
+// three monthly payments, shown so an owner can see the real first-quarter cost:
+// keep it equal to setup + 3 x monthly if either changes.
 export const PLANS = {
-  Starter: { name: 'AI Follow-Up Employee', monthly: '$499', setup: '$2,500', foundingSetup: '$1,875' },
-  Pro: { name: 'Follow-Up + Reactivation Department', monthly: '$999', setup: '$3,500', foundingSetup: '$2,625' },
-  Enterprise: { name: 'Multi-Location Fleet', monthly: '$1,800', setup: '$5,900', foundingSetup: '$4,425' },
+  followUp: {
+    name: 'Follow-Up',
+    setup: '$2,500',
+    monthly: '$1,000',
+    firstThree: '$5,500',
+    scope: 'One location',
+    includes: [
+      'Follow-up with old leads, past customers, and open quotes or proposals',
+      'Replies to new inquiries from up to 2 sources',
+      'Email, plus texts for people who opted in',
+      'Appointments booked on your calendar, with updates in the customer software you already use',
+      'A monthly report',
+    ],
+  },
+  multi: {
+    name: 'Multiple Locations',
+    setup: '$3,500',
+    monthly: '$1,800',
+    firstThree: '$8,900',
+    scope: '2 or 3 locations or brands',
+    includes: [
+      'Everything in Follow-Up, for up to 3 locations',
+      'Separate messages for each location',
+      'Replies to new inquiries from up to 4 sources',
+    ],
+  },
 };
-
-// Setup Only: we build it and hand it over. One-time fee, no monthly, no ongoing
-// management, a 14-day workmanship guarantee instead of the opportunity guarantee,
-// and never founding pricing.
-export const SETUP_ONLY = { setup: '$1,250', monthly: null };

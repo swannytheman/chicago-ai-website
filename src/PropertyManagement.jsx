@@ -53,10 +53,8 @@ const PROPERTY_MANAGEMENT = {
       'Brand-new companies with no past owner leads or proposals to follow up on.',
     ],
   },
-  guaranteeBooked: 'an owner call or property walkthrough',
   pricing: {
-    bookItem: 'Owner calls booked on your calendar',
-    payback: 'One new building under management can cover a year of the Follow-Up Employee plan.',
+    payback: 'One new building under management can cover months of Follow-Up.',
   },
   close: {
     requests: 'owner inquiries',

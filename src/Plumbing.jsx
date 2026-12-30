@@ -53,8 +53,7 @@ const PLUMBING = {
     ],
   },
   pricing: {
-    bookItem: 'Book the visit',
-    payback: 'One sewer line replacement or repipe can cover a year of the Follow-Up Employee plan.',
+    payback: 'One sewer line replacement or repipe can cover months of Follow-Up.',
   },
   close: {
     requests: 'service and estimate requests',

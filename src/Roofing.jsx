@@ -51,9 +51,7 @@ const ROOFING = {
     ],
   },
   pricing: {
-    bookItem: 'Book the inspection',
-    payback: 'One closed replacement can cover a year of the Follow-Up Employee plan.',
-    paybackNote: 'Roof replacements commonly run $8,000 to $15,000.',
+    payback: 'One closed roof replacement can cover several months of Follow-Up.',
   },
   close: {
     requests: 'quote requests',

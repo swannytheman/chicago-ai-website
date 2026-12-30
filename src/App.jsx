@@ -1,6 +1,6 @@
-import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { Routes, Route, Link, Navigate, useLocation } from 'react-router-dom';
-import { Users, ChevronRight, Check, Star, ArrowRight, Zap, Plus, MessageSquare, Search, Shield, Sparkles, RotateCcw, FileText, Rocket } from 'lucide-react';
+import { Check, Star, ArrowRight, Zap, Plus, MessageSquare, Search, RotateCcw, FileText, Rocket } from 'lucide-react';
 import FreeAudit from './FreeAudit.jsx';
 import PropertyManagement from './PropertyManagement.jsx';
 import Contact from './Contact.jsx';
@@ -11,8 +11,8 @@ import Hvac from './Hvac.jsx';
 import Plumbing from './Plumbing.jsx';
 import MedSpa from './MedSpa.jsx';
 import { SiteNav, SiteFooter } from './SiteChrome.jsx';
-import { EXTERNAL_URLS, SECURE_LINK_PROPS, PLANS, AUDIT_PATH, GUARANTEE_OPPORTUNITIES, sectionId } from './siteConfig.js';
-import { FoundingBanner, SetupPrice, SetupOnlyCard, PricingLadder, OpportunityGuarantee } from './Pricing.jsx';
+import { EXTERNAL_URLS, SECURE_LINK_PROPS, AUDIT_PATH, GUARANTEE_OPPORTUNITIES, GUARANTEE_EXTRA_DAYS, sectionId } from './siteConfig.js';
+import { PricingCards, PricingNotes } from './Pricing.jsx';
 import { usePageMeta } from './usePageMeta.js';
 import { PAGE_META } from './seo.js';
 import EmailPreview from './EmailPreview.jsx';
@@ -26,28 +26,7 @@ import { FadeInSection, Section, SectionHeader, AccentRule } from './PageLayout.
 function MainSite() {
   usePageMeta(PAGE_META.home);
   const [activeFaq, setActiveFaq] = useState(null);
-  const [selectedTier, setSelectedTier] = useState(1);
-  const planRefs = useRef([]);
   const { hash } = useLocation();
-
-  // A radiogroup is expected to move selection with the arrow keys and expose a single
-  // tab stop; three plain tabbable buttons is not that pattern. Selection follows focus
-  // here, which is correct for radios and keeps the includes panel in step.
-  const onPlanKeyDown = useCallback((e, count) => {
-    const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
-    let next = null;
-    if (e.key in keys) next = (selectedTier + keys[e.key] + count) % count;
-    else if (e.key === 'Home') next = 0;
-    else if (e.key === 'End') next = count - 1;
-    if (next === null) return;
-    e.preventDefault();
-    setSelectedTier(next);
-    planRefs.current[next]?.focus();
-  }, [selectedTier]);
-
-  const scrollTo = useCallback((id) => {
-    document.getElementById(sectionId(id))?.scrollIntoView({ behavior: 'smooth' });
-  }, []);
 
   // Arriving from a subpage's nav as /#pricing: sections are in the DOM immediately
   // (FadeInSection only animates opacity), so one frame is enough before scrolling.
@@ -59,53 +38,6 @@ function MainSite() {
     }, 80);
     return () => clearTimeout(timer);
   }, [hash]);
-
-  const salesAgent = useMemo(() => ({
-    icon: Users,
-    name: "Managed AI Employee",
-    tagline: "Step 3: we run your follow-up every month. Pick the plan that fits.",
-    // `forWho` and `includes` live on the plan, not beside it, so choosing a plan
-    // changes what it includes and not only the price. These lines agree with the
-    // "How the plans differ" rows in #scope; keep the two in step if either changes.
-    pricing: [
-      {
-        tier: "Starter", ...PLANS.Starter,
-        details: "New leads answered, open quotes chased, booked.",
-        forWho: "An owner-led service business with one main lead source and quotes that go quiet.",
-        includes: [
-          "New leads from one source answered, typically within 5 minutes",
-          "Every open quote followed up until they answer or opt out",
-          "Qualify rules, and booking into the calendar you already use",
-          "Email follow-up, in your voice",
-          "We monitor it and send you a monthly recovered-revenue report"
-        ]
-      },
-      {
-        tier: "Pro", ...PLANS.Pro,
-        details: "Plus ongoing reactivation of old leads, SMS, and CRM sync.", popular: true,
-        forWho: "Businesses with a CRM or job software full of old leads and past customers.",
-        includes: [
-          "Everything in the AI Follow-Up Employee",
-          "Ongoing reactivation campaigns to old leads and past customers",
-          "SMS, where you have permission",
-          "Lead scoring",
-          "Sync to the CRM or job software you already use"
-        ]
-      },
-      {
-        tier: "Enterprise", ...PLANS.Enterprise,
-        details: "Every location and lead source, plus priority support.",
-        forWho: "More than one location, brand, or lead source.",
-        includes: [
-          "Everything in the Department",
-          "Additional lead sources and locations",
-          "Copy tests",
-          "Priority check-ins",
-          "Optional: 10–20% of closed revenue on old-lead reactivation"
-        ]
-      }
-    ]
-  }), []);
 
   const testimonial = useMemo(() => ({
     quote: "We were drowning in lead follow-ups—losing deals just because we couldn't respond fast enough. Now our AI handles first contact with the customer within just a few minutes, and our sales team closes 35% more deals. They paid for themselves in the first month.",
@@ -124,26 +56,26 @@ function MainSite() {
 
   const faqs = useMemo(() => [
     { q: "What is a \"managed AI employee\"?", a: "An AI that does one job in your business, set up and run by us. The first one is follow-up: it answers new leads in minutes, chases quotes that went quiet, and reaches out to old leads and past customers, all in your voice, and books the ones ready to buy on your calendar. You do not log into anything. We build it, watch it, and report what it brought back." },
-    { q: "What is the free Revenue Leak Audit?", a: "You tell us how leads reach you, roughly how many old leads and quotes are sitting in your CRM or inbox, and your average job value. Within 2 business days you get a dollar estimate of what is leaking, a 3-email follow-up sample written in your voice, and a short video walkthrough from Matt. It is free and there is no obligation." },
-    { q: "What is the Revenue Leak Sprint?", a: "A paid 2-week version for owners who want results before committing. We run a real follow-up campaign on your old leads and quotes, book what comes back, and show you the dollar figure at the end. The fee is credited in full toward the 30-day build if you go ahead." },
-    { q: "Who is this for, and who is it not for?", a: "Owner-led service businesses that already have leads, including a pile of old ones: HVAC companies, property managers, insurance agencies, practices, and similar businesses that run on quotes and appointments. It is not a fit if you have no leads yet, or if what you need is a custom CRM rebuild." },
-    { q: "What does the 10-Opportunity Guarantee cover?", a: `If the 30-day build does not recover or book at least ${GUARANTEE_OPPORTUNITIES} opportunities from your existing leads, we keep working, and your monthly fee does not start until we get there. An opportunity is a past lead or customer who replies wanting to move forward, or who books an estimate, visit, or consult. It does not guarantee closed jobs; closing is still your team's part.` },
-    { q: "Is it legal to contact old leads?", a: "Yes, when it is done right, and doing it right is part of the build. We only contact people who reached out to you before or gave permission, we lead with email for old lists, we text only where there is consent, we send in small batches during business hours, and every message has an easy way to opt out." },
-    { q: "How fast can I get started?", a: "The audit takes 2 business days. The build takes 30 days from kickoff, and the first messages to your old leads usually go out in the first two weeks, so replies can start before the build is finished." },
-    { q: "How do I pay?", a: "The build is a one-time fee: 50% at kickoff and 50% when it is live. The monthly fee starts at go-live, and not until the guarantee is met. Cancel the monthly plan anytime." },
-    { q: "Will it sound like us?", a: "Yes, that's the point. We train it on your business, your tone, and the way your office actually writes to customers, and you approve how it sounds before anything goes out." },
-    { q: "Is this software we log into?", a: "No. On the managed plans we run it. If you would rather run it yourself, Setup Only is a one-time build we hand over to you, with a 14-day workmanship guarantee instead of the 10-Opportunity Guarantee." }
+    { q: "What is the free audit?", a: "You tell us how leads reach you, roughly how many old leads and quotes are sitting in your CRM or inbox, and your average job value. Within 2 business days you get an estimate of the revenue sitting in them, 3 sample follow-up emails written in your voice, and a short video from Matt. No obligation, and we never contact your customers." },
+    { q: "When do I pay?", a: `Half of the setup fee at kickoff, and the other half at go-live, within 30 days. The monthly fee starts after go-live, once we have reached ${GUARANTEE_OPPORTUNITIES} opportunities.` },
+    { q: "What do you need from me?", a: "A list of your old leads and quotes, access to where your inquiries come in and to your calendar, and a few examples of how you write to customers. You approve the messages before anything goes out." },
+    { q: "Are there any other costs?", a: "No. All AI, email and texting costs are included at normal volume. You keep paying for software you already use, like your CRM or calendar. Anything extra gets a written price first." },
+    { q: "Can I cancel?", a: "Yes, anytime. There is no long-term contract. The setup fee covers the work to get you started." },
+    { q: "How is this different from a cheaper AI answering service?", a: "An answering service picks up new inquiries. We set up and run your follow-up: new inquiries, open quotes, and old leads, in your voice, until they book or say no. Texts go only to people who opted in." },
+    { q: "What do the guarantees cover?", a: `If the 30-day build does not recover or book at least ${GUARANTEE_OPPORTUNITIES} opportunities from your existing leads, we keep working at no charge for up to ${GUARANTEE_EXTRA_DAYS} extra days, and your monthly fee does not start until we get there. An opportunity means a past lead or customer replies wanting to move forward, or books an appointment. Your team still closes the jobs. Separately, if something we set up doesn't work as agreed in your written scope within 14 days of go-live, tell us and we'll fix it within 5 business days at no charge. If we can't fix it, we'll refund your setup fee and end the service.` },
+    { q: "Who is this for, and who is it not for?", a: "Owner-led service businesses that already have leads, including a pile of old ones: HVAC companies, property managers, insurance agencies, practices, and similar businesses that run on quotes and appointments. It is not a fit if you have no leads yet." },
+    { q: "Is it legal to contact old leads?", a: "Yes, when it is done right, and doing it right is part of the build. We only contact people who reached out to you before or gave permission, we text only people who opted in, we send in small batches during business hours, and every message has an easy way to opt out." },
+    { q: "Will it sound like us?", a: "Yes, that's the point. We train it on your business, your tone, and the way your office actually writes to customers, and you approve how it sounds before anything goes out." }
   ], []);
 
   const process = useMemo(() => [
     { icon: Search, when: "Before you pay", title: "Free audit", desc: "Within 2 business days: what is leaking in dollars, a sample in your voice, and a short video from Matt" },
-    { icon: MessageSquare, when: "Week 1", title: "Kickoff", desc: "50% to start. We pull your old leads and quotes, learn your voice, and wire your lead source" },
+    { icon: MessageSquare, when: "Week 1", title: "Kickoff", desc: "Half of setup to start. We pull your old leads and quotes, learn your voice, and connect your inquiry sources" },
     { icon: RotateCcw, when: "Weeks 2–3", title: "First campaign", desc: "Old leads get their first messages and replies get booked. New-lead replies and quote follow-up switch on" },
-    { icon: Rocket, when: "Day 30", title: "Live", desc: "Remaining 50%. You see every opportunity it found, and we keep running it every month" }
+    { icon: Rocket, when: "Day 30", title: "Live", desc: "The other half of setup. You see every opportunity it found, and we keep running it every month" }
   ], []);
 
 
-  const selectedPlan = salesAgent.pricing[selectedTier];
 
   return (
     <div className="min-h-screen bg-white text-zinc-900 overflow-x-hidden">
@@ -289,7 +221,7 @@ function MainSite() {
               {[
                 { stat: '35%', label: 'increase in closed deals', detail: 'Luigi Trucking Insurance' },
                 { stat: '~5 min', label: 'first reply to every new lead', detail: 'How every AI employee we build is configured' },
-                { stat: '30 days', label: 'from kickoff to fully live', detail: 'The Bottleneck Build' },
+                { stat: '30 days', label: 'from kickoff to fully live', detail: 'Setup to go-live' },
               ].map((item, idx) => (
                 <div key={idx} className="flex flex-col items-center text-center py-10 md:py-14 px-6">
                   <div className="t-stat text-emerald-600 mb-4">{item.stat}</div>
@@ -382,7 +314,7 @@ function MainSite() {
           eyebrow="Scope"
           headingId="scope-heading"
           title={<>What the 30-day build turns on &mdash; and what we need from you</>}
-          lede="The build fee is the build. The monthly fee is us running it."
+          lede="Setup is the build. The monthly fee is us running it."
         />
 
         <div className="grid md:grid-cols-2 gap-x-16 gap-y-16">
@@ -393,7 +325,7 @@ function MainSite() {
               <ol className="space-y-6">
                 {[
                   { t: 'Old-lead reactivation', d: 'We pull old leads, unsigned quotes, and past customers out of your CRM, job software, or inbox, clean the list, and run the first campaign in your voice.' },
-                  { t: 'New-lead response', d: 'One lead source you already have (a website form, an ad lead inbox, or a shared email address) gets a reply typically within 5 minutes.' },
+                  { t: 'New-lead response', d: 'New inquiries from the sources you already have (a website form, an ad lead inbox, or a shared email address) get a reply typically within 5 minutes.' },
                   { t: 'Quote follow-up', d: 'Every open quote gets friendly check-ins until the customer says yes, no, or opts out.' },
                   { t: 'Qualify and book', d: 'A short rule set we write with you: service type, area, timing, fit. Good fits get a time on the calendar you already use; bad fits get a polite close.' },
                 ].map((item, i) => (
@@ -434,14 +366,12 @@ function MainSite() {
 
         <FadeInSection delay={150}>
           <div className="mt-20 md:mt-28 grid lg:grid-cols-12 gap-x-16 gap-y-6">
-            <h3 className="t-h3 lg:col-span-4">Not included unless we scope it</h3>
+            <h3 className="t-h3 lg:col-span-4">Not included</h3>
             <ul className="lg:col-span-8 border-t border-zinc-200 divide-y divide-zinc-200">
               {[
-                'Extra lead sources beyond the first — more forms, missed-call and voicemail follow-up, SMS as a second channel',
-                'Ongoing reactivation after the first campaign, CRM sync, and lead scoring (Department plan)',
-                'A second brand, location, or voice, and copy tests (Fleet plan)',
+                'More locations or inquiry sources than your plan covers',
                 'Generating new leads, running ads, or rebuilding your website',
-                'Texting anyone who never gave permission',
+                'Texting anyone who never opted in',
                 'The AI taking payment or closing the job',
               ].map((item, i) => (
                 <li key={i} className="flex gap-4 py-4 text-zinc-600 leading-relaxed">
@@ -453,126 +383,19 @@ function MainSite() {
           </div>
         </FadeInSection>
 
-        <FadeInSection delay={200}>
-          <div className="mt-16 md:mt-20 grid lg:grid-cols-12 gap-x-16 gap-y-6">
-            <div className="lg:col-span-4">
-              <h3 className="t-h3 mb-1">How the plans differ</h3>
-              <p className="text-sm text-zinc-500">Same build. More jobs for the AI.</p>
-            </div>
-            <dl className="lg:col-span-8 border-t border-zinc-200 divide-y divide-zinc-200">
-              {[
-                { tier: PLANS.Starter.name, d: 'One lead source answered in minutes, every open quote chased, qualify and book, email follow-up. We monitor it.' },
-                { tier: PLANS.Pro.name, d: 'Everything above, plus ongoing reactivation of old leads and past customers, SMS where you have permission, lead scoring, and CRM sync.' },
-                { tier: PLANS.Enterprise.name, d: 'Everything above, plus more sources and locations, copy tests, priority check-ins, and optional revenue-share pricing on reactivation.' },
-              ].map((row, i) => (
-                <div key={i} className="flex flex-col sm:flex-row sm:gap-8 py-5">
-                  <dt className="font-semibold text-emerald-700 sm:w-56 flex-shrink-0 mb-1 sm:mb-0">{row.tier}</dt>
-                  <dd className="text-zinc-700 leading-relaxed">{row.d}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </FadeInSection>
       </Section>
 
       {/* Pricing and the guarantee are the two framed blocks on the page, on purpose:
           everything else is open layout, so these are what the eye lands on. */}
-      <Section id="services" labelledBy="services-heading" bottom="pb-10 md:pb-14">
+      <Section id="services" labelledBy="services-heading">
         <SectionHeader
           eyebrow="Pricing"
           headingId="services-heading"
-          title="Start free. Live in 30 days. We run it every month."
-          lede="Four steps, priced in the open. Most owners start with the free audit and decide from there."
+          title="What you get, and what it costs"
+          lede="Start with a free audit. If it's worth fixing, pick the plan that fits. Setup takes 30 days, and we run it every month after."
         />
-        <FadeInSection delay={100}>
-          <FoundingBanner className="mb-6" />
-        </FadeInSection>
-        <PricingLadder className="mb-6" />
-        <FadeInSection delay={150}>
-          <div className="rounded-3xl border border-zinc-200 bg-white shadow-[0_1px_2px_rgba(24,24,27,0.04),0_32px_64px_-32px_rgba(24,24,27,0.18)] overflow-hidden">
-            <div className="p-6 sm:p-8 md:p-12">
-              <div className="flex flex-col md:flex-row md:items-center gap-6 mb-10">
-                <div className="w-14 h-14 bg-gradient-to-br from-zinc-900 to-zinc-700 rounded-2xl flex items-center justify-center flex-shrink-0">
-                  <Users className="w-7 h-7 text-white" aria-hidden="true" />
-                </div>
-                <div><h3 className="text-3xl font-semibold tracking-[-0.03em] mb-1">{salesAgent.name}</h3><p className="text-zinc-600 text-lg">{salesAgent.tagline}</p></div>
-              </div>
-              <div className="grid lg:grid-cols-2 gap-10 lg:gap-14">
-                <div>
-                  {/* Named region rather than a bare list: the heading carries the plan
-                      name, so the region's accessible name changes with the selection and
-                      the radios below point at it via aria-controls. */}
-                  <h4 id="plan-includes-heading" className="t-label mb-4 flex items-center gap-2"><Sparkles className="w-4 h-4" aria-hidden="true" /> What the {selectedPlan.name} Includes</h4>
-                  <div id="plan-includes" role="region" aria-labelledby="plan-includes-heading">
-                    <p className="text-sm text-zinc-600 leading-relaxed mb-5">
-                      <span className="text-zinc-500">Best for: </span>{selectedPlan.forWho}
-                    </p>
-                    <ul className="border-t border-zinc-200 divide-y divide-zinc-200">
-                      {selectedPlan.includes.map((item, idx) => (
-                        <li key={idx} className="flex items-center gap-4 py-4">
-                          <div className="w-7 h-7 bg-emerald-50 border border-emerald-600/15 rounded-full flex items-center justify-center flex-shrink-0"><Check className="w-3.5 h-3.5 text-emerald-700" strokeWidth={2.5} aria-hidden="true" /></div>
-                          <span className="text-zinc-800">{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-                <div>
-                  <h4 className="t-label mb-4">Choose Your Plan</h4>
-                  <div className="space-y-3" role="radiogroup" aria-label="Pricing plans">
-                    {salesAgent.pricing.map((plan, idx) => {
-                      const isSelected = selectedTier === idx;
-                      return (
-                        <button
-                          key={idx}
-                          ref={el => { planRefs.current[idx] = el; }}
-                          onClick={() => setSelectedTier(idx)}
-                          onKeyDown={e => onPlanKeyDown(e, salesAgent.pricing.length)}
-                          className={`w-full rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-0 border transition-all duration-300 cursor-pointer ${isSelected ? 'bg-zinc-900 border-zinc-900 text-white shadow-lg shadow-zinc-900/10' : 'bg-white border-zinc-200 hover:border-zinc-300 hover:bg-zinc-50'}`}
-                          type="button"
-                          role="radio"
-                          aria-checked={isSelected}
-                          aria-controls="plan-includes"
-                          tabIndex={isSelected ? 0 : -1}
-                        >
-                          <div className="text-left">
-                            <div className="flex items-center gap-2">
-                              <span className="font-semibold text-lg tracking-[-0.01em]">{plan.name}</span>
-                              {plan.popular && <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${isSelected ? 'bg-white text-zinc-900' : 'bg-emerald-50 text-emerald-700 border border-emerald-600/20'}`}>Popular</span>}
-                            </div>
-                            <div className={`text-sm ${isSelected ? 'text-zinc-400' : 'text-zinc-600'}`}>{plan.details}</div>
-                          </div>
-                          <div className="text-left sm:text-right flex-shrink-0 sm:pl-4">
-                            <div className="text-2xl font-semibold tracking-[-0.03em] tabular-nums">{plan.monthly}<span className={`text-sm font-normal ${isSelected ? 'text-zinc-400' : 'text-zinc-600'}`}>/mo</span></div>
-                            <div className={`text-sm font-medium tabular-nums ${isSelected ? 'text-zinc-300' : 'text-zinc-700'}`}>+ <SetupPrice plan={plan} suffix="build" founding={false} strikeClass={isSelected ? 'text-zinc-500' : 'text-zinc-400'} /></div>
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <p className="mt-5 text-sm text-zinc-500 text-center leading-relaxed">The build is a one-time fee, 50% at kickoff and 50% at go-live. It covers your integrations, training it on your voice, and the first reactivation campaign. Monthly billing starts when you go live.</p>
-                  <button onClick={() => scrollTo('guarantee')} className="mt-3 w-full flex items-center justify-center gap-2 text-sm text-emerald-700 hover:text-emerald-800 transition py-2" type="button">
-                    <Shield className="w-4 h-4 flex-shrink-0" aria-hidden="true" /> Backed by the {GUARANTEE_OPPORTUNITIES}-Opportunity Guarantee: no monthly fee until the build delivers.
-                  </button>
-                </div>
-              </div>
-              <div className="mt-10 pt-8 border-t border-zinc-200 flex flex-col sm:flex-row gap-4 items-center">
-                <button onClick={() => scrollTo('cta')} className="w-full sm:w-auto bg-zinc-900 text-white px-8 py-4 rounded-full font-medium hover:bg-zinc-700 transition flex items-center justify-center gap-2" type="button">Book a call about this plan <ChevronRight className="w-4 h-4" aria-hidden="true" /></button>
-                <Link to={AUDIT_PATH} className="w-full sm:w-auto text-emerald-700 px-8 py-4 rounded-full font-medium transition flex items-center justify-center gap-2 border border-emerald-600/30 hover:border-emerald-600/60 hover:bg-emerald-500/5">Get my free audit <ArrowRight className="w-4 h-4" aria-hidden="true" /></Link>
-                <span className="text-zinc-500 text-sm text-center sm:text-left">{selectedPlan.monthly}/mo + <SetupPrice plan={selectedPlan} suffix="one-time build" />. Cancel the monthly anytime.<br />The audit is free either way.</span>
-              </div>
-            </div>
-          </div>
-        </FadeInSection>
-        <FadeInSection delay={100}>
-          <SetupOnlyCard onBook={() => scrollTo('cta')} className="mt-6" />
-        </FadeInSection>
-      </Section>
-
-      <Section id="guarantee" labelledBy="guarantee-heading" rule={false}>
-        <FadeInSection>
-          <OpportunityGuarantee headingId="guarantee-heading" />
-        </FadeInSection>
+        <PricingCards />
+        <PricingNotes className="mt-6" />
       </Section>
 
       <Section id="process" labelledBy="process-heading">
@@ -626,7 +449,7 @@ function MainSite() {
                       <Plus className="w-4 h-4" />
                     </span>
                   </button>
-                  <div className={`overflow-hidden transition-all duration-300 ${activeFaq === idx ? 'max-h-[32rem] pb-7' : 'max-h-0'}`} aria-hidden={activeFaq !== idx}><p className="pr-12 text-zinc-600 leading-relaxed">{faq.a}</p></div>
+                  <div className={`overflow-hidden transition-all duration-300 ${activeFaq === idx ? 'max-h-[40rem] pb-7' : 'max-h-0'}`} aria-hidden={activeFaq !== idx}><p className="pr-12 text-zinc-600 leading-relaxed">{faq.a}</p></div>
                 </div>
               </FadeInSection>
             ))}

@@ -53,10 +53,8 @@ const HVAC = {
       'Brand-new companies with no past estimates or customers to follow up with.',
     ],
   },
-  guaranteeBooked: 'an estimate, service visit, or install',
   pricing: {
-    bookItem: 'Visits booked on your calendar',
-    payback: 'One closed system replacement can cover a year of the Follow-Up Employee plan.',
+    payback: 'One system replacement can cover several months of Follow-Up.',
   },
   close: {
     requests: 'service and estimate requests',
