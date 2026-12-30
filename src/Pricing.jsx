@@ -102,7 +102,7 @@ export function PricingNotes({ className = '' }) {
             <h3 className="font-semibold text-zinc-900 mb-2">Our guarantees</h3>
             <p className="text-lg text-zinc-900 font-medium leading-relaxed">If the 30-day build does not recover or book at least 10 opportunities from your existing leads, we keep working at no charge until it does.</p>
             <p className="mt-3 text-zinc-700 leading-relaxed">We&apos;ll keep working for up to 60 extra days. An opportunity means a past lead or customer replies wanting to move forward, or books an appointment. Your monthly fee starts once we reach 10. Your team still closes the jobs.</p>
-            <p className="mt-5 pt-5 border-t border-emerald-600/15 text-zinc-700 leading-relaxed"><span className="font-semibold text-zinc-900">14-day setup guarantee.</span> If something we set up doesn&apos;t work as agreed within 14 days of go-live, we&apos;ll fix it at no charge, or refund your setup fee. Your choice.</p>
+            <p className="mt-5 pt-5 border-t border-emerald-600/15 text-zinc-700 leading-relaxed"><span className="font-semibold text-zinc-900">14-day setup guarantee.</span> If something we set up doesn&apos;t work as agreed in your written scope within 14 days of go-live, we&apos;ll fix it within 5 business days at no charge. If we can&apos;t, we&apos;ll refund your setup fee.</p>
           </div>
         </div>
       </div>
